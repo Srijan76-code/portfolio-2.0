@@ -107,12 +107,13 @@ export default function Projects() {
                   {/* Action Links */}
                   <div className="flex flex-wrap items-center gap-6 md:gap-8">
                     <Link
-                      href="/projects"
-                      className="group inline-flex items-center gap-3 px-6 py-3 bg-white/80 text-black text-[11px] font-semibold tracking-widest uppercase hover:bg-[#e5e5e5] transition-colors rounded-sm"
+                     target="_blank"
+                      href="/projects/devin"
+                      className="group inline-flex items-center gap-3 px-6 py-3 bg-white/90 text-black text-[11px] font-semibold tracking-widest uppercase hover:bg-white transition-colors rounded-sm"
                     >
-                      Explore Full Journey
+                      View Engineering Log
                       <svg
-                        className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:translate-x-1"
+                        className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -120,7 +121,8 @@ export default function Projects() {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       >
-                        <path d="M5 12h14M12 5l7 7-7 7" />
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
                       </svg>
                     </Link>
 

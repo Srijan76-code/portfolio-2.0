@@ -3,9 +3,11 @@
 import { useState, useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 const FEATURED_PROJECTS = [
   {
+    slug: "nextflow",
     title: "NextFlow",
     description:
       "Visual AI Workflow Builder — a multimodal workflow engine combining text, image, and video pipelines into unified AI execution graphs.",
@@ -28,6 +30,7 @@ const FEATURED_PROJECTS = [
     ],
   },
   {
+    slug: "orbyt",
     title: "Orbyt",
     description:
       "Unified API gateway for multiple AI providers with structured documentation, failover, and observability.",
@@ -43,6 +46,7 @@ const FEATURED_PROJECTS = [
     ],
   },
   {
+    slug: "haven",
     title: "Haven",
     description:
       "College-exclusive dating platform with profile discovery and engagement-focused social features.",
@@ -85,6 +89,11 @@ function FeaturedCard({
         onMouseLeave={() => setIsHovered(false)}
         className="relative w-full"
       >
+        <Link
+        target="_blank"
+          href={`/projects/${project.slug}`}
+          className="relative w-full block group/link"
+        >
         {/* Image Container */}
         <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-[#0e0e0e] border border-white/[0.04]">
           {/* Subtle inner glow on hover */}
@@ -103,24 +112,48 @@ function FeaturedCard({
               src={project.image}
               alt={project.title}
               fill
-              className="object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:2rem_2rem]" />
-              <motion.span
-                className="text-[#333] text-sm font-light tracking-widest uppercase z-10"
-                animate={{ opacity: isHovered ? 0.6 : 0.3 }}
-                transition={{ duration: 0.3 }}
-              >
-                Screenshot
-              </motion.span>
             </div>
           )}
+
+          {/* Hover Glass Overlay */}
+          <div 
+            className={`absolute inset-0 z-20 pointer-events-none transition-all duration-700 bg-black/40 backdrop-blur-md ${
+              isHovered ? "opacity-100" : "opacity-0"
+            }`}
+          />
+
+          {/* Hover Button */}
+          <div className="absolute inset-0 flex items-center justify-center z-30 pointer-events-none">
+            <motion.div
+              className="flex items-center gap-3 text-[#ededed] text-[11px] font-bold tracking-widest uppercase bg-[#050505] border border-white/5 px-8 py-4 rounded-md shadow-2xl"
+              animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 15, scale: isHovered ? 1 : 0.95 }}
+              transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            >
+              View Case Study
+              <svg 
+                className="w-3.5 h-3.5" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+              >
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </motion.div>
+          </div>
 
           {/* Bottom gradient fade */}
           <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#050505] to-transparent pointer-events-none" />
         </div>
+      </Link>
 
         {/* Project Info */}
         <div className="mt-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 px-1">
@@ -323,6 +356,27 @@ export default function FeaturedProjects() {
               </div>
             );
           })}
+
+          <div className="w-full flex justify-center relative z-10 bg-[#050505] -mt-28">
+            <Link
+            target="_blank"
+              href="/projects"
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-neutral-300 text-black text-xs font-semibold tracking-widest uppercase hover:bg-[#e5e5e5] transition-colors rounded-sm"
+            >
+              Explore All Projects
+              <svg
+                className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

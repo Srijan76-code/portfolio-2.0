@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function About() {
   return (
-    <section className="relative min-h-[90vh] bg-[#050505] py-32 px-6 md:px-20 selection:bg-blue-500/30 overflow-hidden border-t border-white/[0.05] ">
+    <section className="relative bg-[#050505] py-32 px-6 md:px-20 selection:bg-blue-500/30 overflow-hidden border-t border-white/[0.05] ">
       {/* Background oversized text for aesthetic */}
       <div className="absolute top-[20%] left-0 w-full overflow-hidden pointer-events-none opacity-[0.02] flex justify-center">
         <h2 className="text-[15rem] md:text-[25rem] font-bold whitespace-nowrap leading-none tracking-tighter mix-blend-overlay pointer-events-none select-none">
@@ -26,7 +26,7 @@ export default function About() {
             <div className="flex items-center gap-4 mb-8 mt-4">
               <div className="h-[1px] w-12 bg-[#ededed]" />
               <span
-                className="text-[10px] font-semibold tracking-[0.3em] text-[#ededed] uppercase"
+                className="text-[10px] font-semibold tracking-[0.2em] text-[#ededed] uppercase"
                 style={{ fontFamily: "var(--font-figtree)" }}
               >
                 About Me
@@ -37,9 +37,8 @@ export default function About() {
               className="text-3xl md:text-4xl lg:text-5xl font-medium text-white tracking-tight leading-[1.1] mb-10"
               style={{ fontFamily: "var(--font-heading, var(--font-figtree))" }}
             >
-              I build infrastructure for{" "}
-              <span className="text-[#a3a3a3]">autonomous AI</span> and products
-              that scale.
+              I build, explore, and like to understand{" "}
+              <span className="text-[#a3a3a3]">how things work.</span>
             </h3>
 
             <div
@@ -47,22 +46,15 @@ export default function About() {
               style={{ fontFamily: "var(--font-figtree)" }}
             >
               <p>
-                My journey started with building consumer applications from
-                scratch. As I encountered the limitations of traditional
-                software, I naturally gravitated toward AI. Not just wrapping
-                APIs, but engineering the core systems that make AI reliable.
+                I enjoy building things from scratch and understanding what
+                happens underneath them. I started with products and software,
+                which eventually led me deeper into AI, developer environments,
+                autonomous agents, computer networks, and modern computer
+                architecture.
               </p>
               <p>
-                Today, my focus is entirely on the infrastructure layer:
-                orchestration, selective recomputation, failover gateways, and
-                LangGraph pipelines. I thrive on solving the complex engineering
-                challenges required to transition AI from brittle scripts to
-                production-grade autonomous systems.
-              </p>
-              <p className="text-[#ededed] font-medium mt-4">
-                Beyond writing code, my focus is on designing resilient system
-                architectures and exploring how autonomous agents can change the
-                way software is built.
+                Outside of code, I like reading novels, playing badminton, and
+                exploring new technology. 
               </p>
             </div>
 
@@ -75,8 +67,11 @@ export default function About() {
                 >
                   Core Focus
                 </span>
-                <span className="text-[13px] text-[#ededed] font-light" style={{ fontFamily: "var(--font-figtree)" }}>
-                  AI Engineering & Systems
+                <span
+                  className="text-[13px] text-[#ededed] font-light"
+                  style={{ fontFamily: "var(--font-figtree)" }}
+                >
+                  AI Engineering  &middot;  Distributed Systems
                 </span>
               </div>
               <div className="flex flex-col gap-1.5">
@@ -86,11 +81,15 @@ export default function About() {
                 >
                   Exploring
                 </span>
-                <span className="text-[13px] text-[#ededed] font-light" style={{ fontFamily: "var(--font-figtree)" }}>
-                  Distributed Systems
+                <span
+                  className="text-[13px] text-[#ededed] font-light leading-relaxed"
+                  style={{ fontFamily: "var(--font-figtree)" }}
+                >
+                  Computer Networks &middot; Modern Computer Architecture
                 </span>
               </div>
             </div>
+
           </motion.div>
 
           {/* Image Column (Now on the right) */}
@@ -119,6 +118,17 @@ export default function About() {
                   Products → AI → Infrastructure
                 </span>
               </div>
+            </div>
+
+            {/* Identifier Stamp */}
+            <div className="mt-8 flex items-center justify-end gap-4 mr-8">
+              <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#555]" />
+              <span
+                className="text-[10px] md:text-[11px] text-[#555] font-semibold tracking-[0.3em] uppercase"
+                style={{ fontFamily: "var(--font-figtree)" }}
+              >
+                21 · CSAI @28
+              </span>
             </div>
           </motion.div>
         </div>

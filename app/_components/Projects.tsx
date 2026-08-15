@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const NOW_PROJECT = {
   id: "devin",
   title: "DEVIN",
-  subtitle: "Human + AI Software Engineering Workspace",
+  subtitle: "AI Engineering Workspace for Teams",
   description:
-    "Building the infrastructure layer where humans and autonomous AI coding agents collaborate to build software in a unified cloud environment.",
+    "A collaborative cloud workspace where developers work alongside autonomous AI coding agents to build, test, and ship software.",
   image: "/projects/devin.png",
   bullets: [
-    "Orchestrating isolated cloud development environments for agent execution.",
-    "Designing access control, secrets management, and persistent runtime context.",
-    "Moving agents from isolated laptop scripts into production-ready infrastructure.",
+    <>Built for production teams with <span className="text-[#ededed] font-medium">observability</span>, <span className="text-[#ededed] font-medium">evaluation</span>, <span className="text-[#ededed] font-medium">audit logs</span>, <span className="text-[#ededed] font-medium">cost controls</span>, and <span className="text-[#ededed] font-medium">organization-wide security</span>.</>,
+    "Teams assign software tasks to developers and AI agents, with shared context across the same codebase.",
+    "Agents work in isolated cloud environments with controlled access to code, tools, secrets, and runtime state.",
   ],
 };
 
@@ -29,7 +31,6 @@ export default function Projects() {
       style={{ fontFamily: "var(--font-figtree)" }}
     >
       <div className="max-w-[900px] mx-auto relative z-10">
-
         {/* The Timeline Container */}
         <div className="relative">
           {/* NOW: DEVIN (Hero Project - Awwwards Style Editorial) */}
@@ -207,18 +208,17 @@ export default function Projects() {
               {/* Cinematic Image Container */}
               {NOW_PROJECT.image && (
                 <motion.div
-                  initial={{ filter: "blur(10px)", opacity: 0, y: 40 }}
+                  initial={{ filter: "blur(10px)", opacity: 0, y: 15 }}
                   whileInView={{ filter: "blur(0px)", opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
                   className="relative w-full aspect-[16/9] md:aspect-[2.3/1] overflow-hidden bg-[#050505] rounded-none md:rounded-xl group mt-8"
                 >
-                  <motion.img
+                  <Image
                     src={NOW_PROJECT.image}
                     alt={NOW_PROJECT.title}
-                    className="w-full h-full object-cover opacity-80"
-                    whileHover={{ scale: 1.03, opacity: 1 }}
-                    transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
+                    fill
+                    className="object-cover opacity-80 transition-all duration-[1.5s] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
                   />
                 </motion.div>
               )}

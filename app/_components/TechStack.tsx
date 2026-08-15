@@ -4,7 +4,10 @@ import { motion } from "framer-motion";
 
 export default function TechStack() {
   return (
-    <section className="bg-[#050505] py-24 px-6 md:px-20 border-t border-white/[0.05] "       style={{ fontFamily: "var(--font-figtree)" }} >
+    <section
+      className="bg-[#050505] py-24 px-6 md:px-20 border-t border-white/[0.05] "
+      style={{ fontFamily: "var(--font-figtree)" }}
+    >
       <div className="max-w-[1200px] mx-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -25,7 +28,7 @@ export default function TechStack() {
             </div>
 
             {/* Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12 flex-1">
+            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-x-6 gap-y-12 flex-1">
               {/* Languages */}
               <div>
                 <span
@@ -37,58 +40,77 @@ export default function TechStack() {
                 <ul className="text-[14px] font-light text-[#737373] space-y-2.5 ">
                   <li>TypeScript</li>
                   <li>Python</li>
-                  <li>Go</li>
-                  <li>SQL</li>
+                  <li>Go · C++</li>
+             
                 </ul>
               </div>
 
-              {/* Frontend */}
-              <div>
+
+
+              {/* Backend & Distributed Systems */}
+              <div className="md:col-span-1">
                 <span
                   className="block text-[11px] font-medium text-[#ededed] mb-4 tracking-wider uppercase"
-                        style={{ fontFamily: "var(--font-figtree)" }}
+                  style={{ fontFamily: "var(--font-figtree)" }}
                 >
-                  Frontend
+                  Backend
                 </span>
                 <ul className="text-[14px] font-light text-[#737373] space-y-2.5 ">
-                  <li>Next.js</li>
-                  <li>React</li>
-                  <li>Tailwind CSS</li>
-                  <li>Framer Motion</li>
+                  <li>Node.js · FastAPI</li>
+                  <li>PostgreSQL · Redis</li>
+                  <li>Kafka</li>
                 </ul>
               </div>
 
-              {/* Backend */}
+              {/* Cloud & DevOps */}
               <div>
                 <span
                   className="block text-[11px] font-medium text-[#ededed] mb-4 tracking-wider uppercase"
-                        style={{ fontFamily: "var(--font-figtree)" }}
+                  style={{ fontFamily: "var(--font-figtree)" }}
                 >
-                  Backend & DB
+                  Cloud & DevOps
                 </span>
                 <ul className="text-[14px] font-light text-[#737373] space-y-2.5 ">
-                  <li>Node.js / Express</li>
-                  <li>FastAPI</li>
-                  <li>PostgreSQL</li>
-                  <li>Prisma ORM</li>
+                  <li>Docker · Kubernetes</li>
+                  <li>AWS · Terraform</li>
+                  <li>GitHub Actions</li>
                 </ul>
               </div>
 
-              {/* AI & Systems */}
+              {/* Systems & Networking */}
               <div>
                 <span
                   className="block text-[11px] font-medium text-[#ededed] mb-4 tracking-wider uppercase"
-                        style={{ fontFamily: "var(--font-figtree)" }}
+                  style={{ fontFamily: "var(--font-figtree)" }}
                 >
-                  AI & Infrastructure
+                  Systems & Network
                 </span>
                 <ul className="text-[14px] font-light text-[#737373] space-y-2.5 ">
-                  <li>LangGraph</li>
-                  <li>RAG Pipelines</li>
-                  <li>Vector Databases</li>
-                  <li>ML / DL</li>
+                  <li>REST · gRPC</li>
+                  <li>WebSockets</li>
+                  <li>Linux</li>
                 </ul>
               </div>
+
+                            {/* AI & ML */}
+              <div>
+                <span
+                  className="block text-[11px] font-medium text-[#ededed] mb-4 tracking-wider uppercase"
+                  style={{ fontFamily: "var(--font-figtree)" }}
+                >
+                  AI & ML
+                </span>
+                <ul className="text-[14px] font-light text-[#737373] space-y-2.5 ">
+                  <li>LLMs · RAG · MCP</li>
+                  <li>Knowledge Graphs</li>
+                  <li>Agents · LangGraph </li>
+                  <li>LLMOps · PyTorch</li>
+               
+                
+                </ul>
+              </div>
+
+              
             </div>
           </div>
         </motion.div>

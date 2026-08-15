@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import Image from "next/image";
 
 const FEATURED_PROJECTS = [
   {
@@ -69,7 +70,7 @@ function FeaturedCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{
@@ -98,12 +99,11 @@ function FeaturedCard({
           />
 
           {project.image ? (
-            <motion.img
+            <Image
               src={project.image}
               alt={project.title}
-              className="w-full h-full object-cover"
-              animate={{ scale: isHovered ? 1.03 : 1 }}
-              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+              fill
+              className="object-cover transition-transform duration-[800ms] ease-out group-hover:scale-[1.03]"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
@@ -242,22 +242,25 @@ export default function FeaturedProjects() {
     <section
       id="projects"
       ref={containerRef}
-      className="relative min-h-screen bg-[#050505] py-32 px-6 md:px-20 selection:bg-blue-500/30"
+      className="relative min-h-screen bg-[#050505] pb-32  px-6 md:px-20 selection:bg-blue-500/30"
       style={{ fontFamily: "var(--font-figtree)" }}
     >
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
-        <div className="flex flex-col gap-2 mb-24 max-w-[700px]">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex items-center gap-4 mb-24 pt-10"
+        >
+          <div className="h-[1px] w-12 bg-[#ededed]" />
           <span
-            className="text-5xl md:text-7xl font-semibold tracking-tight text-[#ededed]"
-            style={{ fontFamily: "var(--font-heading, var(--font-figtree))" }}
+            className="text-[10px] font-semibold tracking-[0.2em] text-[#ededed] uppercase"
+            style={{ fontFamily: "var(--font-figtree)" }}
           >
             Featured Projects
           </span>
-          <span className="text-sm font-light text-[#a3a3a3]">
-            Highlighting my most complex engineering work.
-          </span>
-        </div>
+        </motion.div>
 
         {/* Projects List - Staggered Layout */}
         <div className="relative flex flex-col gap-[10rem] md:gap-[15rem]">
@@ -269,18 +272,33 @@ export default function FeaturedProjects() {
               style={{ clipPath }}
             >
               <svg
-                className="w-full h-full"
+                className="w-full h-full opacity-60"
                 preserveAspectRatio="none"
                 viewBox="0 0 100 300"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
-                  d="M 15,45 C 0,105 100,105 85,150 C 100,210 0,210 15,255"
-                  stroke="#404040"
-                  strokeWidth="1.5"
+                  d="M 25,20 C 25,110 85,60 85,150 C 85,240 50,190 50,280"
+                  stroke="url(#timeline-grad)"
+                  strokeWidth="1"
                   vectorEffect="non-scaling-stroke"
                 />
+                <defs>
+                  <linearGradient
+                    id="timeline-grad"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#404040" stopOpacity="0" />
+                    <stop offset="10%" stopColor="#555555" stopOpacity="1" />
+                    <stop offset="50%" stopColor="#555555" stopOpacity="1" />
+                    <stop offset="90%" stopColor="#555555" stopOpacity="1" />
+                    <stop offset="100%" stopColor="#404040" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
               </svg>
             </motion.div>
           </div>

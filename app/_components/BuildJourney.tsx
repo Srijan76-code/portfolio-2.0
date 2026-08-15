@@ -295,14 +295,19 @@ export default function BuildJourney() {
       style={{ fontFamily: "var(--font-figtree)" }}
     >
       <div className="max-w-[900px] mx-auto relative z-10">
-        
         {/* Navigation / Back to Home */}
         <div className="mb-16">
           <Link
             href="/#devin"
             className="inline-flex items-center gap-2 text-sm text-[#737373] hover:text-[#ededed] transition-colors"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
             Back to Home

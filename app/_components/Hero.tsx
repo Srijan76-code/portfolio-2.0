@@ -11,9 +11,18 @@ import {
   Boxes,
   Network,
   Server,
+  Download,
 } from "lucide-react";
 import WarpText from "@/components/WarpText";
 import NoiseBackground from "./NoiseBackground";
+import ViewCounter from "./ViewCounter";
+import Image from "next/image";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const ROLES = [
   { text: "Builder", icon: Boxes },
@@ -84,31 +93,6 @@ const HeroWarpText = ({ text }: { text: string }) => (
 );
 
 const Hero = () => {
-  const [visits, setVisits] = useState<number>(1492);
-  const hasIncremented = useRef(false);
-
-  useEffect(() => {
-    if (hasIncremented.current) return;
-    hasIncremented.current = true;
-
-    const baseDate = new Date("2026-08-01").getTime();
-    const now = new Date().getTime();
-    const daysSince = Math.floor((now - baseDate) / (1000 * 60 * 60 * 24));
-    const simulatedBase = 1492 + daysSince * 12;
-
-    const localVisits = localStorage.getItem("portfolio_visits");
-    if (!localVisits) {
-      const newCount = simulatedBase + 1;
-      localStorage.setItem("portfolio_visits", newCount.toString());
-      setVisits(newCount);
-    } else {
-      const current = parseInt(localVisits, 10);
-      const newCount =
-        current < simulatedBase ? simulatedBase + 1 : current + 1;
-      localStorage.setItem("portfolio_visits", newCount.toString());
-      setVisits(newCount);
-    }
-  }, []);
 
   return (
     <div id="home" className="relative flex flex-col items-center justify-center min-h-screen bg-[#050505] font-heading px-4 selection:bg-blue-500/30">
@@ -133,11 +117,30 @@ const Hero = () => {
       <div className="absolute bottom-12 -left-8 lg:-left-12 flex items-center gap-8 z-50">
         <div className="relative text-[10px] md:text-[11px] font-medium tracking-[0.1em]  text-[#a3a3a3] flex items-center gap-2 pb-1" style={{ fontFamily: "var(--font-figtree)" }}>
           <div className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-pulse shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
-          <span>Visits: {visits.toLocaleString()}</span>
+          <ViewCounter />
         </div>
-        <div className="relative text-[10px] md:text-[11px] font-medium tracking-[0.1em]  text-[#a3a3a3] flex items-center pb-1" style={{ fontFamily: "var(--font-figtree)" }}>
-          <span>Aug 2026</span>
-        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            className="relative group text-[10px] md:text-[11px] font-medium tracking-[0.2em] uppercase text-[#a3a3a3] hover:text-[#ededed] transition-colors pb-1 flex items-center gap-1.5 outline-none cursor-pointer"
+            style={{ fontFamily: "var(--font-figtree)" }}
+          >
+            <Download className="w-3 h-3 md:w-3.5 md:h-3.5" />
+            <span>Resume</span>
+            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-[#ededed] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="bg-[#0a0a0a] border-white/10 text-[#a3a3a3] min-w-[140px] rounded-xl shadow-2xl p-1 z-[100]" style={{ fontFamily: "var(--font-figtree)" }}>
+            <DropdownMenuItem asChild className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg group">
+              <a href="/Resume/fullstack.pdf" download="Srijan_Patel_Fullstack_Resume.pdf" className="w-full flex items-center text-[11px]  tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
+                Fullstack
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg mt-1 group">
+              <a href="/Resume/genai.pdf" download="Srijan_Patel_GenAI_Resume.pdf" className="w-full flex items-center text-[11px]  tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
+                GenAI
+              </a>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {/* 3. Bottom Right: Socials with Slide Underline */}
@@ -150,6 +153,29 @@ const Hero = () => {
           style={{ fontFamily: "var(--font-figtree)" }}
         >
           <span>GitHub</span>
+          <svg
+            className="w-3 h-3 transform transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+          <span className="absolute left-0 bottom-0 w-full h-[1px] bg-[#ededed] scale-x-0 origin-right group-hover:scale-x-100 group-hover:origin-left transition-transform duration-500 ease-out" />
+        </a>
+
+        <a
+          href="https://leetcode.com/u/SrijanPatel/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative group text-[10px] md:text-[11px] font-medium tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-[#ededed] transition-colors pb-1 flex items-center gap-1.5"
+          style={{ fontFamily: "var(--font-figtree)" }}
+        >
+          <span>LeetCode</span>
           <svg
             className="w-3 h-3 transform transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             viewBox="0 0 24 24"
@@ -198,11 +224,12 @@ const Hero = () => {
             <HeroWarpText text="I'm Srijan Patel" />
 
             {/* Pill 1 - Headshot Placeholder */}
-            <div className="relative w-24 h-12 md:w-[150px] md:h-[72px] rounded-full overflow-hidden bg-[#1A1A1A] border border-white/10 flex items-center justify-center shrink-0 group shadow-2xl">
-              <img
+            <div className="relative w-24 h-12 md:w-[150px] md:h-[72px] rounded-full overflow-hidden bg-[#1A1A1A] border border-white/10 flex items-center justify-center shrink-0 group shadow-2xl transition-all duration-500 hover:border-white/30 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+              <Image
                 src="/profile_image.jpg"
                 alt="Profile"
-                className="absolute inset-0 w-full h-full object-cover"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
             </div>
 
@@ -220,10 +247,11 @@ const Hero = () => {
           <div className="flex items-center gap-3 md:gap-5 mt-2 md:mt-3">
             <HeroWarpText text="based in" />
             <div className="relative w-24 h-12 md:w-sm md:h-22 rounded-full overflow-hidden  flex items-center justify-center shrink-0 group shadow-2xl">
-              <img
+              <Image
                 src="/city2.png"
-                alt="Profile"
-                className="absolute inset-0 w-full h-full object-fill"
+                alt="City"
+                fill
+                className="object-cover"
               />
             </div>
           </div>

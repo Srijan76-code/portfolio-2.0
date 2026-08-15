@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
+import Image from "next/image";
 
 const EXPERIENCES = [
   {
@@ -68,22 +69,25 @@ export default function Experience() {
     <section
       id="work"
       ref={containerRef}
-      className="relative  bg-[#050505] py-32  px-6 md:px-20 selection:bg-blue-500/30 border-y border-white/5"
+      className="relative  bg-[#050505] py-30  px-6 md:px-20 selection:bg-blue-500/30 border-t border-white/5"
       style={{ fontFamily: "var(--font-figtree)" }}
     >
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
-        <div className="flex flex-col gap-2 mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex items-center gap-4 mb-16 pt-10"
+        >
+          <div className="h-[1px] w-12 bg-[#ededed]" />
           <span
-            className="text-5xl md:text-7xl font-semibold tracking-tight text-[#ededed]"
-            style={{ fontFamily: "var(--font-heading, var(--font-figtree))" }}
+            className="text-[10px] font-semibold tracking-[0.2em] text-[#ededed] uppercase"
+            style={{ fontFamily: "var(--font-geist-mono, monospace)" }}
           >
             Recent Work
           </span>
-          <span className="text-sm font-light text-[#a3a3a3]">
-            Here is my work experience!
-          </span>
-        </div>
+        </motion.div>
 
         {/* Vertical Experience List with Timeline */}
         <div className="relative flex flex-col gap-12">
@@ -108,10 +112,11 @@ export default function Experience() {
               {/* Logo */}
               <div className="z-10 w-10 h-10 shrink-0 rounded-xl bg-[#0a0a0a] flex items-center justify-center border border-white/10 text-[#ededed] font-medium text-lg overflow-hidden relative shadow-[0_0_15px_rgba(0,0,0,0.5)]">
                 {exp.logoImage ? (
-                  <img
+                  <Image
                     src={exp.logoImage}
                     alt={`${exp.company} logo`}
-                    className="w-full h-full object-cover"
+                    fill
+                    className="object-cover"
                   />
                 ) : (
                   exp.logoText

@@ -11,7 +11,7 @@ const NOW_PROJECT = {
   title: "DEVIN",
   subtitle: "AI Engineering Workspace for Teams",
   description:
-    "A collaborative cloud workspace where developers work alongside autonomous AI coding agents to build, test, and ship software.",
+    "A collaborative cloud workspace where teams work alongside  AI  agents to build, test, and ship software.",
   image: "/projects/devin.png",
   bullets: [
     <>Built for production teams with <span className="text-[#ededed] font-medium">observability</span>, <span className="text-[#ededed] font-medium">evaluation</span>, <span className="text-[#ededed] font-medium">audit logs</span>, <span className="text-[#ededed] font-medium">cost controls</span>, and <span className="text-[#ededed] font-medium">organization-wide security</span>.</>,

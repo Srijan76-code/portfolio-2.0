@@ -246,7 +246,7 @@ const Hero = () => {
           {/* Line 3 */}
           <div className="flex items-center gap-3 md:gap-5 mt-2 md:mt-3">
             <HeroWarpText text="based in" />
-            <div className="relative w-24 h-12 md:w-sm md:h-22 rounded-full overflow-hidden  flex items-center justify-center shrink-0 group shadow-2xl">
+            <div className="relative w-24 h-12 md:w-68 md:h-16 rounded-4xl overflow-hidden  flex items-center justify-center shrink-0 group shadow-2xl mb-5">
               <Image
                 src="/city2.png"
                 alt="City"

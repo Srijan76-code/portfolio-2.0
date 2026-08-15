@@ -59,7 +59,7 @@ export default function About() {
             </div>
 
             {/* Signature / Details Grid */}
-            <div className="mt-14 pt-8 border-t border-white/[0.05] grid grid-cols-2 gap-8 max-w-md">
+            <div className="mt-14 pt-8 border-t border-white/[0.05] grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-md">
               <div className="flex flex-col gap-1.5">
                 <span
                   className="text-[10px] text-[#555] uppercase tracking-widest"

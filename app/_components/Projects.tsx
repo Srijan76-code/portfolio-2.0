@@ -30,7 +30,7 @@ export default function Projects() {
       className="relative min-h-screen bg-[#050505]  px-6 md:px-20 selection:bg-blue-500/30 overflow-hidden"
       style={{ fontFamily: "var(--font-figtree)" }}
     >
-      <div className="max-w-[900px] mx-auto relative z-10">
+      <div className="max-w-[1000px] mx-auto relative z-10">
         {/* The Timeline Container */}
         <div className="relative">
           {/* NOW: DEVIN (Hero Project - Awwwards Style Editorial) */}
@@ -100,7 +100,7 @@ export default function Projects() {
                   >
                     {NOW_PROJECT.title}
                   </h3>
-                  <p className="text-lg md:text-[14px] font-light text-[#a3a3a3] leading-relaxed mb-10">
+                  <p className="text-[15px] md:text-[15px] font-light text-[#a3a3a3] leading-relaxed mb-10 text-balance max-w-[480px]">
                     {NOW_PROJECT.description}
                   </p>
 

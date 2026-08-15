@@ -72,7 +72,7 @@ export default function Experience() {
       className="relative  bg-[#050505] py-30  px-6 md:px-20 selection:bg-blue-500/30 border-t border-white/5"
       style={{ fontFamily: "var(--font-figtree)" }}
     >
-      <div className="max-w-[900px] mx-auto">
+      <div className="max-w-[1200px] mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -129,13 +129,13 @@ const Hero = () => {
             <span className="absolute left-0 bottom-0 w-full h-[1px] bg-[#ededed] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="bg-[#0a0a0a] border-white/10 text-[#a3a3a3] min-w-[140px] rounded-xl shadow-2xl p-1 z-[100]" style={{ fontFamily: "var(--font-figtree)" }}>
-            <DropdownMenuItem asChild className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg group">
-              <a href="/Resume/fullstack.pdf" download="Srijan_Patel_Fullstack_Resume.pdf" className="w-full flex items-center text-[11px]  tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
+            <DropdownMenuItem className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg group p-0">
+              <a href="/Resume/fullstack.pdf" download="Srijan_Patel_Fullstack_Resume.pdf" className="w-full flex items-center text-[11px] tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
                 Fullstack
               </a>
             </DropdownMenuItem>
-            <DropdownMenuItem asChild className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg mt-1 group">
-              <a href="/Resume/genai.pdf" download="Srijan_Patel_GenAI_Resume.pdf" className="w-full flex items-center text-[11px]  tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
+            <DropdownMenuItem className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg mt-1 group p-0">
+              <a href="/Resume/genai.pdf" download="Srijan_Patel_GenAI_Resume.pdf" className="w-full flex items-center text-[11px] tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
                 GenAI
               </a>
             </DropdownMenuItem>
@@ -220,7 +220,7 @@ const Hero = () => {
         {/* Main Text Block */}
         <div className="flex flex-col items-center text-4xl md:text-6xl lg:text-[68px] font-medium tracking-tight leading-[1.1] md:leading-[1.15]">
           {/* Line 1 */}
-          <div className="flex items-center gap-3 md:gap-5">
+          <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-2 md:gap-5">
             <HeroWarpText text="I'm Srijan Patel" />
 
             {/* Pill 1 - Headshot Placeholder */}
@@ -237,16 +237,16 @@ const Hero = () => {
           </div>
 
           {/* Line 2 */}
-          <div className="flex items-center gap-2 md:gap-5 mt-2 md:mt-3">
+          <div className="flex flex-wrap justify-center items-center gap-x-2 gap-y-2 md:gap-5 mt-2 md:mt-3">
             <HeroWarpText text="an AI Engineer " />
             {/* <ScrollingPill /> */}
             {/* <HeroWarpText text="" /> */}
           </div>
 
           {/* Line 3 */}
-          <div className="flex items-center gap-3 md:gap-5 mt-2 md:mt-3">
+          <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-2 md:gap-5 mt-2 md:mt-3">
             <HeroWarpText text="based in" />
-            <div className="relative w-24 h-12 md:w-68 md:h-16 rounded-4xl overflow-hidden  flex items-center justify-center shrink-0 group shadow-2xl mb-5">
+            <div className="relative w-24 h-12 md:w-64 md:h-16 rounded-4xl overflow-hidden flex items-center justify-center shrink-0 group shadow-2xl mb-5">
               <Image
                 src="/city2.png"
                 alt="City"

@@ -116,6 +116,7 @@ export default function Experience() {
                     src={exp.logoImage}
                     alt={`${exp.company} logo`}
                     fill
+                    sizes="40px"
                     className="object-cover"
                   />
                 ) : (

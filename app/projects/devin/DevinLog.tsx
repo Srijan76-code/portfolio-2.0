@@ -80,6 +80,8 @@ export default function DevinLog() {
                 src="/devin/image.png"
                 alt="Devin Workspace Mockup"
                 fill
+                priority={true}
+                sizes="(max-width: 1000px) 100vw, 1000px"
                 className="object-cover object-top opacity-90 transition-all duration-700 group-hover:scale-[1.02] group-hover:opacity-60"
               />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20">

@@ -13,9 +13,11 @@ import {
   Server,
   Download,
 } from "lucide-react";
-import WarpText from "@/components/WarpText";
+import dynamic from "next/dynamic";
+const WarpText = dynamic(() => import("@/components/WarpText"), { ssr: false });
 import NoiseBackground from "./NoiseBackground";
 import ViewCounter from "./ViewCounter";
+import ScrollIndicator from "./ScrollIndicator";
 import Image from "next/image";
 import {
   DropdownMenu,
@@ -222,6 +224,9 @@ const Hero = () => {
         </div>
       </div>
 
+      {/* 3. Scroll Indicator */}
+      <ScrollIndicator />
+
       {/* Main Content Container */}
       <div className="relative z-10 flex flex-col items-center -mt-16 md:-mt-24">
         {/* Main Text Block */}
@@ -236,6 +241,9 @@ const Hero = () => {
                 src="/profile_image.jpg"
                 alt="Profile"
                 fill
+                priority={true}
+                quality={95}
+                sizes="(max-width: 768px) 96px, 150px"
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
             </div>
@@ -258,6 +266,9 @@ const Hero = () => {
                 src="/city2.png"
                 alt="City"
                 fill
+                priority={true}
+                quality={95}
+                sizes="(max-width: 768px) 96px, 256px"
                 className="object-cover"
               />
             </div>

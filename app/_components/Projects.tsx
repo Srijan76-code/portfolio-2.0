@@ -220,6 +220,7 @@ export default function Projects() {
                     src={NOW_PROJECT.image}
                     alt={NOW_PROJECT.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, 800px"
                     className="object-cover opacity-80 transition-all duration-[1.5s] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
                   />
                 </motion.div>

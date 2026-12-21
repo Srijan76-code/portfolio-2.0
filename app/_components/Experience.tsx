@@ -163,7 +163,7 @@ export default function Experience() {
                     sizes="40px"
                     className={
                       exp.logoImage.endsWith(".svg")
-                        ? "object-contain p-1.5 bg-white"
+                        ? "object-contain p-1 bg-[#e6e6e6]"
                         : "object-cover"
                     }
                   />

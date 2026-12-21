@@ -184,7 +184,7 @@ export default function Projects() {
                   whileInView={{ filter: "blur(0px)", opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
-                  className="relative w-full aspect-[16/9] md:aspect-[2.3/1] overflow-hidden bg-[#050505] rounded-none md:rounded-xl group mt-8"
+                  className="relative w-full aspect-[16/9] overflow-hidden bg-[#050505] rounded-none md:rounded-xl border border-white/10 group mt-8"
                 >
                   <a
                     href={NOW_PROJECT.demo}
@@ -197,8 +197,9 @@ export default function Projects() {
                       src={NOW_PROJECT.image}
                       alt={NOW_PROJECT.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 800px"
-                      className="object-cover opacity-80 transition-all duration-[1.5s] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+                      sizes="(max-width: 1000px) 100vw, 1000px"
+                      quality={90}
+                      className="object-cover object-top opacity-90 transition-all duration-[1.5s] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
                     />
                   </a>
                 </motion.div>

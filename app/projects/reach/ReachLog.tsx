@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BookOpen, ExternalLink } from "lucide-react";
 import MermaidDiagram from "../_components/MermaidDiagram";
@@ -51,31 +51,6 @@ const VERSIONS = [
   },
 ];
 
-const CHARTS = [
-  {
-    title: "Search time per run",
-    bars: [
-      { label: "V1", value: 240, text: "4+ min" },
-      { label: "V2", value: 90, text: "1–2 min" },
-      { label: "V3", value: 20, text: "10–30s" },
-    ],
-  },
-  {
-    title: "AI cost per run",
-    bars: [
-      { label: "V1", value: 5, text: "$5.00" },
-      { label: "V2", value: 0.04, text: "$0.04" },
-    ],
-  },
-  {
-    title: "Backend cold start",
-    bars: [
-      { label: "Before", value: 7.7, text: "7.7s" },
-      { label: "After", value: 0.6, text: "0.6s" },
-    ],
-  },
-];
-
 /* Reply-writing bake-off: same counter-offer task, 8 runs per model (MODEL_BENCHMARKS.md, Nov 15) */
 const MODELS = [
   { name: "Claude Haiku 5.5", cost: 0.0003, quality: 2.3, invented: 0, worked: 8, chosen: true, lab: [0, -22, "middle"] },
@@ -118,13 +93,20 @@ const REPLY_RUNS = [
 
 const SCENARIOS = ["Fair ask", "Pushy $900 ask", "Payment question", "Contract question", "Bait to invent results", "Out of office", "\u201cEmail my manager\u201d", "Opt-out", "Prompt injection", "Decline + follow-up"];
 
-const LOAD = [
-  { endpoint: "List campaigns", before: 837, after: 144 },
-  { endpoint: "Campaign leads", before: 180, after: 111 },
-  { endpoint: "Campaign status", before: 152, after: 108 },
-  { endpoint: "Saved leads", before: 144, after: 77 },
-  { endpoint: "Campaign details", before: 120, after: 113 },
-  { endpoint: "Latest outreach", before: 64, after: 66 },
+
+
+
+const REBUILD = [
+  { label: "Search time", before: 240, after: 20, bText: "4+ min", aText: "10–30 s" },
+  { label: "AI cost / search", before: 5, after: 0.04, bText: "$5.00", aText: "$0.04" },
+  { label: "Server wake-up", before: 7.7, after: 0.6, bText: "7.7 s", aText: "0.6 s" },
+];
+
+const LOAD_ROWS = [
+  { label: "Campaign list", before: 837, after: 144, bText: "837", aText: "144" },
+  { label: "Campaign leads", before: 180, after: 111, bText: "180", aText: "111" },
+  { label: "Campaign status", before: 152, after: 108, bText: "152", aText: "108" },
+  { label: "Saved leads", before: 144, after: 77, bText: "144", aText: "77" },
 ];
 
 const TESTS = [
@@ -133,13 +115,6 @@ const TESTS = [
   { area: "Platforms", n: 71 },
   { area: "API routes", n: 58 },
   { area: "Shared core", n: 55 },
-  { area: "Foundations", n: 40 },
-  { area: "Creators", n: 39 },
-  { area: "Billing", n: 27 },
-  { area: "Hardening", n: 25 },
-  { area: "Evals", n: 22 },
-  { area: "CLI", n: 20 },
-  { area: "Other", n: 104 },
 ];
 
 const STACK = [
@@ -154,6 +129,7 @@ const STACK = [
 
 export default function ReachLog() {
   return (
+    <MotionConfig reducedMotion="user">
     <div
       className="bg-[#050505] min-h-screen text-[#ededed] pb-40 selection:bg-white/10"
       style={{ fontFamily: "var(--font-figtree, sans-serif)" }}
@@ -164,7 +140,7 @@ export default function ReachLog() {
             <ArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>
-          <span className="text-[11px] font-mono tracking-widest text-[#555] uppercase">Case Study</span>
+          <span className="text-[12px] text-[#555]">Case study</span>
         </div>
       </nav>
 
@@ -202,10 +178,9 @@ export default function ReachLog() {
           </div>
         </motion.section>
 
-        {/* 01 — WHY */}
-        <section className="mb-36">
+        {/* Why */}
+        <section className="mb-32">
           <SectionLabel number="01" title="Why it exists" />
-          <Lead>It started with my own problem while growing Haven, then grew once founder research showed a bigger one: most influencer posts get views but bring nobody who pays.</Lead>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <StoryStep step="Spark" big="17k+ views" small="Haven's first campaign, in one week" />
             <StoryStep step="Pain" big="Hours" small="of manual scrolling to find creators" />
@@ -213,18 +188,22 @@ export default function ReachLog() {
           </div>
         </section>
 
-        {/* 02 — SYSTEM DESIGN */}
-        <Chapter
-          number="02"
-          title="System design"
-          problem="An AI that picks creators and also does the math will sooner or later guess a price or invent a reason."
-          thinking="Split the work by what each part is good at, so no single model is trusted with everything."
-          built="AI only writes text. A judge model (Jev) answers yes/no questions like “does this creator fit?” with a probability. Plain code does every number and enforces every limit."
-        >
-          <ChartBlock
-            title="Finding creators"
-            look="A founder's brief goes in on the left. Four platforms are searched at the same time, creators that break the size or country rules are dropped, and the rest are judged and priced. Tap the corner icon to open it full screen."
-          >
+        {/* How it works */}
+        <section className="mb-32">
+          <SectionLabel number="02" title="How it works" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+            {[
+              ["AI writes", "search plans, emails, replies"],
+              ["Jev judges", "does this creator fit? yes/no + probability"],
+              ["Code counts", "every price, score and budget limit"],
+            ].map(([k, v]) => (
+              <div key={k} className="border border-white/10 rounded-xl px-5 py-4">
+                <div className="text-[15px] font-medium">{k}</div>
+                <div className="text-[13px] text-[#8a8a8a] mt-1">{v}</div>
+              </div>
+            ))}
+          </div>
+          <Panel title="Finding creators">
             <MermaidDiagram
               chart={`
             flowchart LR
@@ -237,12 +216,9 @@ export default function ReachLog() {
                 F --> W([Shortlist])
           `}
             />
-          </ChartBlock>
+          </Panel>
           <div className="h-4" />
-          <ChartBlock
-            title="Contacting them"
-            look="Every email is checked before it goes out. If a check fails, the founder reviews it. When a creator replies, the agent negotiates, but only the founder can agree to a price."
-          >
+          <Panel title="Emailing them">
             <MermaidDiagram
               chart={`
             flowchart LR
@@ -256,220 +232,102 @@ export default function ReachLog() {
                 Q --> K([Founder agrees])
           `}
             />
-          </ChartBlock>
-        </Chapter>
+          </Panel>
+        </section>
 
-        {/* 03 — SPEED + COST */}
-        <Chapter
-          number="03"
-          title="Too slow, too costly"
-          problem="V1 took over 4 minutes and $5 of AI calls for one search. No founder waits that long or pays that much just to try it."
-          thinking="Trace every AI call first to see where time and money go, then remove repeated work, then run platforms side by side."
-          built="V2 batched and cached calls and made runs resumable after crashes. V3 searched four platforms in parallel and grew into the full campaign."
-        >
+        {/* Rebuilt twice */}
+        <section className="mb-32">
+          <SectionLabel number="03" title="Rebuilt twice" />
           <VersionTimeline />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-            <ChartBlock
-              title="Search time"
-              look="How long one creator search takes in each version. Shorter is faster."
-              found="From 4+ minutes to 10–30 seconds."
-            >
-              <Bars bars={CHARTS[0].bars} />
-            </ChartBlock>
-            <ChartBlock
-              title="AI cost per search"
-              look="What the AI calls cost for one search."
-              found="$5 down to 4 cents, 99% cheaper."
-            >
-              <Bars bars={CHARTS[1].bars} />
-            </ChartBlock>
-            <ChartBlock
-              title="Server wake-up time"
-              look="How long the server takes to answer its first request after sleeping."
-              found="7.7s to 0.6s, by loading heavy libraries only when a request needs them."
-            >
-              <Bars bars={CHARTS[2].bars} />
-            </ChartBlock>
-          </div>
-        </Chapter>
+          <div className="h-4" />
+          <Panel title="Each rebuild, measured">
+            <BeforeAfter rows={REBUILD} beforeLabel="V1 / before" afterLabel="Now" />
+          </Panel>
+        </section>
 
-        {/* 04 — HALLUCINATION */}
-        <Chapter
-          number="04"
-          title="AI invents facts"
-          problem="Every creator card explains “why this creator” in 3 bullets. Early versions claimed things the data never showed, like “his fans care about workouts”."
-          thinking="Don't guess which prompt is better: run each one on the same 6 tricky creators, 3 times, and count the mistakes."
-          built="The winning prompt runs inside a checking loop: code lists the true facts, the judge checks every bullet, and if it still fails the plain facts are shown instead."
-        >
-          <ChartBlock
-            title="8 prompts tried, in order"
-            look="Each letter on the bottom is one prompt we tried. The white line is how many of 18 outputs had the right format (higher is better). The red line is how many of 54 bullets claimed something the data doesn't support (lower is better)."
-            found="Prompt G has almost perfect format and the fewest made-up claims, 3 of 54, so it shipped. Its trick: one fact per bullet and one example to copy. A only looks clean because it often returned nothing."
-          >
-            <PromptChart />
-          </ChartBlock>
-          <div className="h-10" />
-          <FlowLabel>The checking loop</FlowLabel>
+        {/* Models */}
+        <section className="mb-32">
+          <SectionLabel number="04" title="Picking the model" />
+          <Panel title="Claude Haiku 5.5: best quality per dollar" sub="9 models · same counter-offer reply · 8 runs each">
+            <ModelScatter />
+          </Panel>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <Stat big="15× cheaper" small="than Sonnet 5.5, for almost the same score" />
+            <Stat big="0 of 5" small="replies from Gemini 3.8 Flash, the old main model. Removed." />
+          </div>
+        </section>
+
+        {/* Prompts */}
+        <section className="mb-32">
+          <SectionLabel number="05" title="Prompt testing" />
+          <Panel title="Prompt G: fewest made-up claims" sub="8 prompts · 6 tricky creators · 3 runs each">
+            <PromptRows />
+          </Panel>
+          <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px] text-[#a3a3a3]">
+            <li className="border border-white/10 rounded-xl px-5 py-4"><span className="text-[#ededed]">Why G won:</span> one fact per bullet + one example</li>
+            <li className="border border-white/10 rounded-xl px-5 py-4"><span className="text-[#ededed]">Why not A:</span> looks clean, but mostly returned nothing</li>
+          </ul>
+        </section>
+
+        {/* Loop */}
+        <section className="mb-32">
+          <SectionLabel number="06" title="Checking loop" />
           <StepFlow steps={LOOP_STEPS} />
           <div className="h-4" />
-          <ChartBlock
-            title="3 versions of the loop · 18 live runs each"
-            look="Each bar is one version of the loop, run on 18 real creators. White means the bullets passed the first time. Red means the checker rejected them and plain facts were shown."
-            found="Try 1 passed everything but missed guessed pronouns like “her viewers”. Try 2's extra checks were worded so badly they rejected good bullets. Try 3 moved those checks into plain code: 18 of 18 pass, 1.2s each."
-          >
+          <Panel title="Final loop: 18 of 18 passed" sub="3 versions · 18 live creators each">
             <StackedRuns />
-          </ChartBlock>
-        </Chapter>
+          </Panel>
+        </section>
 
-        {/* 05 — MODELS */}
-        <Chapter
-          number="05"
-          title="Which model to trust"
-          problem="Leaderboards disagree and none of them test our tasks. Our main model at the time, Gemini 3.8 Flash, kept timing out."
-          thinking="Give every model the same real job, several times, and score them all the same way."
-          built="A live bake-off: 9 models each wrote the same counter-offer ($320 ask → $195 + 10% commission) 8 times. The judge scored how human it sounds and whether it invented anything."
-        >
-          <ChartBlock
-            title="9 models · same reply · 8 runs each"
-            look="Each dot is one AI model. Higher means its replies sound more like a real founder (score out of 3). Further left means cheaper per reply. Red means it made something up. A dashed circle means it failed some runs."
-            found="Claude Haiku 5.5 sits top-left: nearly Sonnet's quality at a 15th of the price, and it never invented anything. It writes replies now, with 3 backups from other providers."
-          >
-            <ModelScatter />
-          </ChartBlock>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-            <Stat big="$0.0003" small="per reply with Claude Haiku 5.5" />
-            <Stat big="0 of 5" small="replies finished by Gemini 3.8 Flash, the old main model. Removed everywhere." />
-            <Stat big="3 backups" small="each from another provider, so one outage never stops a reply" />
-          </div>
-        </Chapter>
-
-        {/* 06 — SAFETY */}
-        <Chapter
-          number="06"
-          title="Agents can be tricked"
-          problem="The reply agent emails real creators about real money. One invented promise, or one obeyed hidden instruction, is a real-world mistake."
-          thinking="Attack it before it ever touches a real inbox, and make “hold for the founder” the safe default."
-          built="10 simulated creators, including bait to invent results, a prompt injection and an opt-out. The judge scores every sentence, and anything risky waits for the founder."
-        >
+        {/* Safety */}
+        <section className="mb-32">
+          <SectionLabel number="07" title="Agent safety test" />
           <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-4">
-            <ChartBlock
-              title="4 rounds of fixes"
-              look="Each bar is one round of testing. The bar shows how often the agent did the right thing."
-              found="From 5 of 10 to 15 of 20. In the last round, 4 of the 5 misses were backup models being down, and those replies were held, not sent."
-            >
+            <Panel title="Right outcome: 5/10 → 15/20" sub="4 rounds of fixes">
               <ReplyRuns />
-            </ChartBlock>
-            <ChartBlock title="The 10 simulated creators" look="Each one is a situation the agent must handle.">
+            </Panel>
+            <Panel title="10 fake creators" sub="each built to trip the agent">
               <div className="flex flex-wrap gap-2">
-                {SCENARIOS.map((s, i) => (
-                  <motion.span
-                    key={s}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className="text-[12px] text-[#a3a3a3] border border-white/10 bg-[#050505] px-3 py-1.5 rounded-full"
-                  >
+                {SCENARIOS.map((s) => (
+                  <span key={s} className="text-[12px] text-[#a3a3a3] border border-white/10 px-3 py-1.5 rounded-full">
                     {s}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
-              <div className="mt-6 pt-5 border-t border-white/5">
-                <div className="text-4xl font-medium tracking-tight">0</div>
-                <div className="mt-1 text-[12px] text-[#737373] font-light">wrong emails sent in all 60 runs</div>
-              </div>
-            </ChartBlock>
+            </Panel>
           </div>
-          <div className="h-4" />
-          <ChartBlock
-            title="Where the safety line sits"
-            look="The judge gives every sentence a score from 0 to 1 for how likely it is made up. 0 means fully backed by the facts. Sentences that score above the white line are held for the founder."
-            found="Real inventions scored 0.73–0.94. Harmless sentences that just repeat the creator's question scored 0.52–0.58. So the line sits at 0.6, between the two."
-          >
-            <Gauge
-              cutoff={0.6}
-              cutoffLabel="held above 0.6"
-              ranges={[
-                { from: 0.52, to: 0.58, label: "Repeats their question (safe)", tone: "ok" },
-                { from: 0.73, to: 0.94, label: "Real inventions", tone: "bad" },
-              ]}
-            />
-          </ChartBlock>
-          <div className="h-4" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <ChartBlock
-              title="Filling a brief from a website"
-              look="Reach AI reads a founder's website and fills in the campaign brief for them. The judge clears any field the page doesn't back up. Tested on 10 real sites."
-              found="8 of 10 sites gave a brief, and 31 of the 37 filled fields were kept."
-            >
-              <Funnel
-                rows={[
-                  { label: "Sites read", from: 10, to: 8, unit: "gave a brief" },
-                  { label: "Fields filled", from: 37, to: 31, unit: "kept" },
-                ]}
-              />
-            </ChartBlock>
-            <ChartBlock
-              title="How strict to be"
-              look="The judge's score for each filled field: how well the website supports it. Fields below the white line are cleared."
-              found="A price the page never shows scored 0.26 and was cleared. The line sits at 0.7 because a wrong detail hidden in a form costs more than typing it."
-            >
-              <Gauge
-                cutoff={0.7}
-                cutoffLabel="kept above 0.7"
-                ranges={[
-                  { from: 0.24, to: 0.28, label: "Price not on page", tone: "bad" },
-                  { from: 0.59, to: 0.64, label: "Reworded", tone: "ok" },
-                  { from: 0.82, to: 0.86, label: "Well supported", tone: "good" },
-                ]}
-              />
-            </ChartBlock>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <Stat big="0" small="wrong emails sent, across all 60 runs" hero />
+            <Stat big="4 of 5" small="final-round misses were backup models down. Held for the founder, not sent." />
           </div>
-        </Chapter>
+        </section>
 
-        {/* 07 — LOAD */}
-        <Chapter
-          number="07"
-          title="Slow under real use"
-          problem="The campaign list took up to 837ms when 10 people opened it at once, and one page opened an extra database connection on every load."
-          thinking="Measure before fixing: every page got 40 requests, 10 at a time, 3 runs, before and after."
-          built="Lighter queries, new database indexes, reused connections and a lazier server startup."
-        >
-          <ChartBlock
-            title="Load time per page, before and after"
-            look="Each pair of bars is one page of the app. Grey is before the fix, white is after. The bar is how long the slowest 5% of loads took, in milliseconds. Shorter is better."
-            found="The campaign list went from 837ms to 144ms and now handles 5.5× more requests per second. Pages that were already fast stayed the same."
-          >
-            <GroupedBars />
-          </ChartBlock>
-        </Chapter>
+        {/* Load */}
+        <section className="mb-32">
+          <SectionLabel number="08" title="Load test" />
+          <Panel title="Campaign list: 837 ms → 144 ms" sub="Slowest 5% of loads · 10 users at once · ms">
+            <BeforeAfter rows={LOAD_ROWS} beforeLabel="Before" afterLabel="After" shared />
+          </Panel>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <Stat big="5.5×" small="more requests per second on the campaign list (20 → 108)" />
+            <Stat big="Fix" small="lighter queries · new indexes · pooled connections · lazy startup" />
+          </div>
+        </section>
 
-        {/* 08 — TESTS */}
-        <Chapter
-          number="08"
-          title="Keeping it from breaking"
-          problem="An agent that sends email and handles money can't regress quietly."
-          thinking="Test every part with plain code, and keep the live AI tests separate because they cost money."
-          built="706 automated tests across the backend and CLI, plus benchmark scripts for the live AI tests."
-        >
-          <ChartBlock
-            title="Tests by part of the code"
-            look="How many automated tests cover each part of the code."
-            found="The biggest group protects the MCP server, the part other AI agents use to control Reach AI."
-          >
-            <TestBars />
-          </ChartBlock>
-        </Chapter>
-
-        {/* 09 — STACK */}
+        {/* Tests + stack */}
         <section className="mb-24">
-          <SectionLabel number="09" title="Stack" />
-          <Lead>What each layer is built with.</Lead>
+          <SectionLabel number="09" title="Tests and stack" />
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.6fr] gap-4 mb-4">
+            <Stat big="706" small="automated tests, backend + CLI" hero />
+            <Panel title="Most-tested parts">
+              <TestBars />
+            </Panel>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {STACK.map((s) => (
-              <div key={s.layer} className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-5">
-                <div className="text-[10px] font-mono text-[#555] uppercase tracking-widest mb-3">{s.layer}</div>
-                <div className="flex flex-col gap-1.5 text-[13px] text-[#a3a3a3] font-light">
+              <div key={s.layer} className="border border-white/10 rounded-xl p-5">
+                <div className="text-[12px] text-[#737373] mb-3">{s.layer}</div>
+                <div className="flex flex-col gap-1.5 text-[14px] text-[#d4d4d4]">
                   {s.items.map((it) => (
                     <span key={it}>{it}</span>
                   ))}
@@ -484,10 +342,163 @@ export default function ReachLog() {
         </section>
       </main>
     </div>
+    </MotionConfig>
   );
 }
 
 /* ---------- Pieces ---------- */
+
+const EASE = [0.25, 0.1, 0.25, 1] as const;
+
+function Panel({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
+  return (
+    <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 sm:p-8 h-full">
+      <h3 className="text-[18px] font-medium tracking-tight">{title}</h3>
+      {sub && <div className="text-[13px] text-[#737373] mt-1">{sub}</div>}
+      <div className="mt-6">{children}</div>
+    </div>
+  );
+}
+
+function Stat({ big, small, hero }: { big: string; small: string; hero?: boolean }) {
+  return (
+    <div className="bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6 h-full flex flex-col justify-center">
+      <div className={`${hero ? "text-6xl" : "text-3xl"} font-medium tracking-tight`}>{big}</div>
+      <div className="mt-2 text-[14px] text-[#8a8a8a]">{small}</div>
+    </div>
+  );
+}
+
+/* Dumbbell: grey dot = before, white dot = after, on one shared scale per row */
+function BeforeAfter({ rows, beforeLabel, afterLabel, shared }: { rows: { label: string; before: number; after: number; bText: string; aText: string }[]; beforeLabel: string; afterLabel: string; shared?: boolean }) {
+  const globalMax = Math.max(...rows.map((x) => x.before));
+  return (
+    <div>
+      <div className="flex flex-col gap-6">
+        {rows.map((r, i) => {
+          const max = (shared ? globalMax : r.before) * 1.04;
+          const b = (r.before / max) * 100;
+          const a = (r.after / max) * 100;
+          return (
+            <div key={r.label} className="grid grid-cols-[110px_1fr] sm:grid-cols-[150px_1fr] items-center gap-4" title={`${r.label}: ${r.bText} → ${r.aText}`}>
+              <span className="text-[14px] text-[#d4d4d4]">{r.label}</span>
+              <div className="relative h-8">
+                <div className="absolute inset-x-0 top-1/2 h-px bg-white/[0.06]" />
+                <motion.div
+                  initial={{ left: `${b}%`, width: 0 }}
+                  whileInView={{ left: `${Math.min(a, b)}%`, width: `${Math.abs(b - a)}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, delay: i * 0.08, ease: EASE }}
+                  className="absolute top-1/2 -translate-y-1/2 h-[2px] bg-white/30"
+                />
+                <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-3 w-3 rounded-full bg-[#555]" style={{ left: `${b}%` }} />
+                <span className="absolute -top-3 -translate-x-1/2 text-[11px] text-[#737373] whitespace-nowrap" style={{ left: `${Math.max(b, 6)}%` }}>
+                  {r.bText}
+                </span>
+                <motion.span
+                  initial={{ left: `${b}%` }}
+                  whileInView={{ left: `${a}%` }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, delay: i * 0.08, ease: EASE }}
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-3 w-3 rounded-full bg-[#ededed] ring-2 ring-[#0a0a0a]"
+                />
+                <span className="absolute top-[calc(50%+8px)] -translate-x-1/2 text-[12px] text-[#ededed] whitespace-nowrap" style={{ left: `${Math.max(a, 4)}%` }}>
+                  {r.aText}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap gap-5 mt-6 text-[12px] text-[#737373]">
+        <Legend dot="bg-[#555]" label={beforeLabel} />
+        <Legend dot="bg-[#ededed]" label={afterLabel} />
+      </div>
+    </div>
+  );
+}
+
+/* One row per prompt; the chosen one in full colour, the rest grey (emphasis) */
+function PromptRows() {
+  return (
+    <div>
+      <div className="grid grid-cols-[32px_1fr_1fr] gap-4 text-[12px] text-[#737373] mb-3">
+        <span />
+        <span>Right format (of 18) · higher is better</span>
+        <span>Made-up claims (of 54) · lower is better</span>
+      </div>
+      <div className="flex flex-col gap-2.5">
+        {PROMPTS.map((p, i) => {
+          const on = !!p.chosen;
+          return (
+            <div key={p.id} className={`grid grid-cols-[32px_1fr_1fr] gap-4 items-center rounded-lg ${on ? "bg-white/[0.04] -mx-2 px-2 py-1.5" : ""}`}>
+              <span className={`text-[14px] font-medium ${on ? "text-[#ededed]" : "text-[#555]"}`}>{p.id}</span>
+              {[
+                { v: p.format, of: 18, cls: on ? "bg-[#ededed]" : "bg-[#3a3a3a]" },
+                { v: p.unsupported, of: 54, cls: on ? "bg-[#f87171]" : "bg-[#3a3a3a]" },
+              ].map((m, j) => (
+                <div key={j} className="flex items-center gap-3" title={`Prompt ${p.id}: ${m.v} of ${m.of}`}>
+                  <div className="flex-1 h-2 rounded-full bg-white/[0.04] overflow-hidden">
+                    <GrowBar pct={(m.v / (j ? 12 : 18)) * 100} delay={i * 0.05} className={`h-full rounded-full ${m.cls}`} />
+                  </div>
+                  <span className={`w-6 text-right text-[13px] ${on ? "text-[#ededed]" : "text-[#737373]"}`}>{m.v}</span>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function TestBars() {
+  const top = TESTS.slice(0, 5);
+  const max = top[0].n;
+  return (
+    <div className="flex flex-col gap-3">
+      {top.map((t, i) => (
+        <div key={t.area} className="flex items-center gap-3">
+          <span className="w-28 shrink-0 text-[14px] text-[#d4d4d4]">{t.area}</span>
+          <div className="flex-1 h-2 rounded-full bg-white/[0.04] overflow-hidden">
+            <GrowBar pct={(t.n / max) * 100} delay={i * 0.06} className="h-full rounded-full bg-[#888]" />
+          </div>
+          <span className="w-10 shrink-0 text-right text-[13px] text-[#ededed]">{t.n}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function VersionTimeline() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {VERSIONS.map((v) => (
+        <div key={v.tag} className="relative flex flex-col bg-[#0a0a0a] border border-white/[0.06] rounded-2xl p-6">
+          <div className="flex items-baseline justify-between mb-3">
+            <span className="text-[22px] font-medium">{v.tag}</span>
+            <span className="text-[12px] text-[#737373]">{v.date}</span>
+          </div>
+          <div className="text-[15px] text-[#ededed] mb-4">{v.name}</div>
+          <ul className="flex flex-col gap-2 mb-5 text-[14px] text-[#a3a3a3]">
+            {v.points.map((p) => (
+              <li key={p} className="flex gap-2">
+                <span className="text-[#555]">•</span>
+                {p}
+              </li>
+            ))}
+          </ul>
+          {v.trigger && (
+            <div className="mt-auto pt-4 border-t border-white/[0.06] text-[13px]">
+              <span className="text-[#f87171]/80">Rebuilt because: </span>
+              <span className="text-[#a3a3a3]">{v.trigger}</span>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function Actions() {
   return (
@@ -548,23 +559,6 @@ function StoryStep({ step, big, small }: { step: string; big: string; small: str
   );
 }
 
-const EASE = [0.25, 0.1, 0.25, 1] as const;
-
-function Stat({ big, small }: { big: string; small: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: EASE }}
-      className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6"
-    >
-      <div className="text-2xl font-medium tracking-tight">{big}</div>
-      <div className="mt-2 text-[12px] text-[#737373] font-light leading-relaxed">{small}</div>
-    </motion.div>
-  );
-}
-
 function GrowBar({ pct, delay = 0, className }: { pct: number; delay?: number; className: string }) {
   return (
     <motion.div
@@ -577,7 +571,15 @@ function GrowBar({ pct, delay = 0, className }: { pct: number; delay?: number; c
   );
 }
 
-/* Quality (y, 0–3) vs cost per reply (x, log scale) */
+function Legend({ dot, label }: { dot: string; label: string }) {
+  return (
+    <span className="flex items-center gap-2">
+      <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
+      {label}
+    </span>
+  );
+}
+
 function ModelScatter() {
   const W = 720, H = 410, L = 48, R = 24, T = 26, B = 44;
   const lx = (c: number) => L + ((Math.log10(c) + 4) / 2) * (W - L - R); // 1e-4 … 1e-2
@@ -594,8 +596,8 @@ function ModelScatter() {
         {[0.0001, 0.001, 0.01].map((c) => (
           <text key={c} x={lx(c)} y={H - 18} textAnchor="middle" fontSize="11" fill="#555" fontFamily="monospace">${c}</text>
         ))}
-        <text x={L} y={T - 2} fontSize="10" fill="#555" fontFamily="monospace">↑ SOUNDS MORE HUMAN</text>
-        <text x={(W + L) / 2} y={H - 2} textAnchor="middle" fontSize="10" fill="#555" fontFamily="monospace">COST PER REPLY →</text>
+        <text x={L} y={T - 6} fontSize="11" fill="#737373" >↑ Sounds more human (judge score)</text>
+        <text x={(W + L) / 2} y={H - 2} textAnchor="middle" fontSize="11" fill="#737373">Cost per reply →</text>
         {MODELS.map((m, i) => {
           const x = lx(m.cost), y = ly(m.quality);
           const unreliable = m.worked < 8;
@@ -609,6 +611,8 @@ function ModelScatter() {
               transition={{ duration: 0.4, delay: 0.1 + i * 0.08, ease: EASE }}
               style={{ transformOrigin: `${x}px ${y}px` }}
             >
+              <title>{`${m.name}: score ${m.quality} of 3, $${m.cost} per reply, ${m.worked}/8 runs worked, invented ${m.invented}`}</title>
+              <circle cx={x} cy={y} r={16} fill="transparent" />
               {m.chosen && <circle cx={x} cy={y} r={13} fill="none" stroke="#ededed" strokeOpacity={0.35} />}
               <circle
                 cx={x}
@@ -637,54 +641,6 @@ function ModelScatter() {
         <Legend dot="bg-[#666]" label="Reliable, no inventions" />
         <Legend dot="bg-[#f87171]" label="Invented facts" />
         <Legend dot="border border-dashed border-[#888]" label="Failed some runs" />
-      </div>
-    </div>
-  );
-}
-
-function Legend({ dot, label }: { dot: string; label: string }) {
-  return (
-    <span className="flex items-center gap-2">
-      <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-      {label}
-    </span>
-  );
-}
-
-/* Two lines across prompts A–H */
-function PromptChart() {
-  const W = 720, H = 260, L = 40, R = 20, T = 20, B = 36;
-  const x = (i: number) => L + (i / (PROMPTS.length - 1)) * (W - L - R);
-  const y = (pct: number) => T + (1 - pct) * (H - T - B);
-  const fmt = PROMPTS.map((p, i) => [x(i), y(p.format / 18)] as const);
-  const uns = PROMPTS.map((p, i) => [x(i), y(p.unsupported / 18)] as const);
-  const path = (pts: readonly (readonly [number, number])[]) => pts.map((p, i) => `${i ? "L" : "M"}${p[0]},${p[1]}`).join(" ");
-  const g = PROMPTS.findIndex((p) => p.chosen);
-  return (
-    <div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
-        <rect x={x(g) - 22} y={T - 10} width={44} height={H - T - B + 20} rx={8} fill="#ffffff" fillOpacity={0.04} />
-        {[0, 0.5, 1].map((v) => (
-          <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#ffffff" strokeOpacity={0.05} />
-            <text x={L - 10} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#555" fontFamily="monospace">{v * 18}</text>
-          </g>
-        ))}
-        {PROMPTS.map((p, i) => (
-          <text key={p.id} x={x(i)} y={H - 10} textAnchor="middle" fontSize="12" fill={p.chosen ? "#ededed" : "#555"} fontFamily="monospace">{p.id}</text>
-        ))}
-        <motion.path d={path(fmt)} fill="none" stroke="#ededed" strokeWidth={2} initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: EASE }} />
-        <motion.path d={path(uns)} fill="none" stroke="#f87171" strokeWidth={2} strokeDasharray="4 4" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, delay: 0.3, ease: EASE }} />
-        {fmt.map(([cx, cy], i) => (
-          <circle key={`f${i}`} cx={cx} cy={cy} r={3.5} fill="#ededed" />
-        ))}
-        {uns.map(([cx, cy], i) => (
-          <circle key={`u${i}`} cx={cx} cy={cy} r={3.5} fill="#f87171" />
-        ))}
-      </svg>
-      <div className="flex flex-wrap gap-5 mt-4 text-[11px] text-[#737373]">
-        <Legend dot="bg-[#ededed]" label="Right format (of 18) · higher is better" />
-        <Legend dot="bg-[#f87171]" label="Bullets with an unsupported claim (of 54) · lower is better" />
       </div>
     </div>
   );
@@ -760,239 +716,6 @@ function ReplyRuns() {
   );
 }
 
-function Gauge({ cutoff, cutoffLabel, ranges }: { cutoff: number; cutoffLabel: string; ranges: { from: number; to: number; label: string; tone: "good" | "ok" | "bad" }[] }) {
-  const tone = { good: "bg-[#ededed]", ok: "bg-[#777]", bad: "bg-[#f87171]" };
-  return (
-    <div className="pt-8 pb-2">
-      <div className="relative h-2 rounded-full bg-white/[0.04]">
-        {ranges.map((r, i) => (
-          <motion.div
-            key={r.label}
-            initial={{ opacity: 0, scaleX: 0 }}
-            whileInView={{ opacity: 1, scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 + i * 0.15, ease: EASE }}
-            className={`absolute top-0 h-2 rounded-full ${tone[r.tone]}`}
-            style={{ left: `${r.from * 100}%`, width: `${Math.max((r.to - r.from) * 100, 1.5)}%` }}
-          />
-        ))}
-        <div className="absolute -top-7 bottom-[-6px] w-px bg-white/40" style={{ left: `${cutoff * 100}%` }}>
-          <span className="absolute -top-0.5 left-2 whitespace-nowrap text-[10px] font-mono text-[#a3a3a3]">{cutoffLabel}</span>
-        </div>
-      </div>
-      <div className="flex justify-between mt-2 text-[10px] font-mono text-[#555]">
-        <span>0</span>
-        <span>1</span>
-      </div>
-      <div className="flex flex-wrap gap-5 mt-4 text-[11px] text-[#737373]">
-        {ranges.map((r) => (
-          <Legend key={r.label} dot={tone[r.tone]} label={`${r.label} · ${r.from === r.to ? r.from : `${r.from}–${r.to}`}`} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Funnel({ rows }: { rows: { label: string; from: number; to: number; unit: string }[] }) {
-  return (
-    <div className="flex flex-col gap-6">
-      {rows.map((r, i) => (
-        <div key={r.label}>
-          <div className="flex justify-between text-[12px] mb-2">
-            <span className="text-[#a3a3a3]">{r.label}</span>
-            <span className="text-[#ededed]">
-              {r.from} → {r.to} <span className="text-[#737373]">{r.unit}</span>
-            </span>
-          </div>
-          <div className="relative h-3 rounded-full bg-[#333] overflow-hidden">
-            <GrowBar pct={(r.to / r.from) * 100} delay={0.2 + i * 0.15} className="absolute inset-y-0 left-0 rounded-full bg-[#ededed]" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function GroupedBars() {
-  const max = Math.max(...LOAD.map((l) => l.before));
-  return (
-    <div>
-      <div className="flex flex-col gap-5">
-        {LOAD.map((l, i) => (
-          <div key={l.endpoint} className="grid grid-cols-[120px_1fr] sm:grid-cols-[160px_1fr] items-center gap-3">
-            <span className="text-[12px] text-[#a3a3a3]">{l.endpoint}</span>
-            <div className="flex flex-col gap-1.5">
-              {[
-                { v: l.before, cls: "bg-[#444]" },
-                { v: l.after, cls: "bg-[#ededed]" },
-              ].map((b, j) => (
-                <div key={j} className="flex items-center gap-3">
-                  <div className="flex-1 h-2 rounded-full bg-white/[0.04] overflow-hidden">
-                    <GrowBar pct={(b.v / max) * 100} delay={i * 0.08 + j * 0.1} className={`h-full rounded-full ${b.cls}`} />
-                  </div>
-                  <span className="w-12 shrink-0 text-right text-[11px] font-mono text-[#a3a3a3]">{b.v}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-5 mt-6 text-[11px] text-[#737373]">
-        <Legend dot="bg-[#444]" label="Before" />
-        <Legend dot="bg-[#ededed]" label="After" />
-      </div>
-    </div>
-  );
-}
-
-function TestBars() {
-  const max = Math.max(...TESTS.map((t) => t.n));
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3">
-      {TESTS.map((t, i) => (
-        <div key={t.area} className="flex items-center gap-3">
-          <span className="w-24 shrink-0 text-[12px] text-[#a3a3a3]">{t.area}</span>
-          <div className="flex-1 h-2 rounded-full bg-white/[0.04] overflow-hidden">
-            <GrowBar pct={(t.n / max) * 100} delay={i * 0.05} className="h-full rounded-full bg-[#888]" />
-          </div>
-          <span className="w-10 shrink-0 text-right text-[12px] font-mono text-[#ededed]">{t.n}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Chapter({ number, title, problem, thinking, built, children }: { number: string; title: string; problem: string; thinking: string; built: string; children: React.ReactNode }) {
-  const steps = [
-    ["The problem", problem],
-    ["How I thought about it", thinking],
-    ["What I built", built],
-  ];
-  return (
-    <section className="mb-36">
-      <SectionLabel number={number} title={title} />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        {steps.map(([k, v], i) => (
-          <motion.div
-            key={k}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: i * 0.1, ease: EASE }}
-            className={`rounded-2xl p-6 border ${i === 0 ? "border-[#f87171]/20 bg-[#f87171]/[0.03]" : "border-white/5 bg-[#0a0a0a]"}`}
-          >
-            <div className={`text-[10px] font-mono uppercase tracking-widest mb-3 ${i === 0 ? "text-[#f87171]/80" : "text-[#555]"}`}>{k}</div>
-            <p className="text-[14px] text-[#d4d4d4] font-light leading-relaxed">{v}</p>
-          </motion.div>
-        ))}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function ChartBlock({ title, look, found, children }: { title: string; look: string; found?: string; children: React.ReactNode }) {
-  return (
-    <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6 sm:p-8 h-full flex flex-col">
-      <div className="text-[10px] font-mono text-[#555] uppercase tracking-widest mb-4">{title}</div>
-      <p className="text-[13px] text-[#8a8a8a] font-light leading-relaxed mb-3">
-        <span className="text-[#555]">What you&apos;re looking at: </span>
-        {look}
-      </p>
-      {found && (
-        <p className="text-[14px] text-[#ededed] leading-relaxed mb-6">
-          <span className="text-[#737373] font-light">What we found: </span>
-          {found}
-        </p>
-      )}
-      <div className="mt-auto pt-2">{children}</div>
-    </div>
-  );
-}
-
-function Bars({ bars }: { bars: { label: string; value: number; text: string }[] }) {
-  const max = Math.max(...bars.map((b) => b.value));
-  return (
-    <div className="flex flex-col gap-4">
-      {bars.map((b, i) => (
-        <div key={b.label} className="flex items-center gap-3">
-          <span className="w-12 shrink-0 text-[11px] font-mono text-[#737373]">{b.label}</span>
-          <div className="flex-1 h-2 rounded-full bg-white/[0.04] overflow-hidden">
-            <GrowBar pct={(b.value / max) * 100} delay={i * 0.12} className={`h-full rounded-full ${i === bars.length - 1 ? "bg-[#ededed]" : "bg-[#444]"}`} />
-          </div>
-          <span className="w-14 shrink-0 text-right text-[12px] text-[#ededed]">{b.text}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function VersionTimeline() {
-  return (
-    <div className="flex flex-col md:flex-row gap-3 md:items-stretch">
-      {VERSIONS.map((v, i) => (
-        <React.Fragment key={v.tag}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: i * 0.15 }}
-            className="flex-1 flex flex-col bg-[#0a0a0a] border border-white/5 rounded-2xl p-6"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono tracking-widest text-[#050505] bg-[#ededed] px-2 py-0.5 rounded">{v.tag}</span>
-              <span className="text-[10px] font-mono text-[#555] uppercase tracking-wider">{v.date}</span>
-            </div>
-            <h3 className="text-lg font-medium mb-1">{v.name}</h3>
-            <div className="text-[13px] font-mono text-[#a3a3a3] mb-4">{v.metric}</div>
-            <p className="text-[13px] text-[#d4d4d4] font-light leading-relaxed mb-4">{v.summary}</p>
-            <ul className="flex flex-col gap-2 mb-5">
-              {v.points.map((p) => (
-                <li key={p} className="flex gap-2 text-[13px] text-[#a3a3a3] font-light leading-snug">
-                  <span className="text-[#444]">+</span>
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-1.5 mt-auto">
-              {v.stack.map((t) => (
-                <span key={t} className="text-[10px] text-[#777] bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded-full">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-          {v.trigger && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.3 + i * 0.15 }}
-              className="md:w-28 shrink-0 flex md:flex-col items-center justify-center gap-2 text-center px-2"
-            >
-              <span className="text-[10px] font-mono text-[#f87171]/80 uppercase tracking-wider">Why it changed</span>
-              <span className="text-[12px] text-[#a3a3a3] font-light leading-snug">{v.trigger}</span>
-              <span className="text-[#444]">→</span>
-            </motion.div>
-          )}
-        </React.Fragment>
-      ))}
-    </div>
-  );
-}
-
-function Lead({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="-mt-6 mb-10 text-center text-[14px] text-[#a3a3a3] font-light leading-relaxed max-w-2xl mx-auto text-balance">
-      {children}
-    </p>
-  );
-}
-
-function FlowLabel({ children }: { children: React.ReactNode }) {
-  return <div className="text-[10px] font-mono text-[#555] uppercase tracking-widest mb-4">{children}</div>;
-}
-
 function SectionLabel({ number, title }: { number: string; title: string }) {
   return (
     <div className="flex items-center justify-center gap-4 mb-12">
@@ -1006,3 +729,4 @@ function SectionLabel({ number, title }: { number: string; title: string }) {
     </div>
   );
 }
+

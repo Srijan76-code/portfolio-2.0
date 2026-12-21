@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 
 const NOW_PROJECT = {
@@ -106,14 +105,14 @@ export default function Projects() {
                   </p>
 
                   {/* Action Links */}
-                  <div className="flex flex-wrap items-center gap-6 md:gap-8">
+                  <div className="flex flex-wrap items-center gap-3">
                     <a
                       href="/projects/reach"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-3 px-6 py-3 bg-white/90 text-black text-[11px] font-semibold tracking-widest uppercase hover:bg-white transition-colors rounded-sm"
                     >
-                      View Engineering Log
+                      Case Study
                       <svg
                         className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                         viewBox="0 0 24 24"
@@ -127,48 +126,15 @@ export default function Projects() {
                         <polyline points="7 7 17 7 17 17"></polyline>
                       </svg>
                     </a>
-
-                    <a
-                      href={NOW_PROJECT.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-[13px] font-medium tracking-wide text-white hover:text-[#a3a3a3] transition-colors "
-                    >
-                      <svg
-                        className="w-4 h-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M7 17L17 7" />
-                        <path d="M7 7h10v10" />
-                      </svg>
-                      Live Demo
-                    </a>
-
-                    <a
-                      href={NOW_PROJECT.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-[13px] font-medium tracking-wide text-white hover:text-[#a3a3a3] transition-colors "
-                    >
-                      <svg
-                        className="w-4 h-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                        <path d="M9 18c-4.51 2-5-2-7-2" />
-                      </svg>
-                      View Code
-                    </a>
+                    <IconLink href={NOW_PROJECT.demo} label="Live demo">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </IconLink>
+                    <IconLink href={NOW_PROJECT.github} label="GitHub repository">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                      <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </IconLink>
                   </div>
                 </motion.div>
 
@@ -220,13 +186,21 @@ export default function Projects() {
                   transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
                   className="relative w-full aspect-[16/9] md:aspect-[2.3/1] overflow-hidden bg-[#050505] rounded-none md:rounded-xl group mt-8"
                 >
-                  <Image
-                    src={NOW_PROJECT.image}
-                    alt={NOW_PROJECT.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 800px"
-                    className="object-cover opacity-80 transition-all duration-[1.5s] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
-                  />
+                  <a
+                    href={NOW_PROJECT.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open the Reach AI website"
+                    className="absolute inset-0 block"
+                  >
+                    <Image
+                      src={NOW_PROJECT.image}
+                      alt={NOW_PROJECT.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 800px"
+                      className="object-cover opacity-80 transition-all duration-[1.5s] ease-out group-hover:scale-[1.03] group-hover:opacity-100"
+                    />
+                  </a>
                 </motion.div>
               )}
             </div>
@@ -234,5 +208,38 @@ export default function Projects() {
         </div>
       </div>
     </section>
+  );
+}
+
+function IconLink({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      title={label}
+      className="inline-flex items-center justify-center w-[42px] h-[42px] rounded-sm border border-white/10 text-[#a3a3a3] hover:text-white hover:border-white/30 transition-colors"
+    >
+      <svg
+        className="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
+      </svg>
+    </a>
   );
 }

@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { id: "home", label: "Home" },
   { id: "projects", label: "Projects" },
   { id: "work", label: "Work" },
-  { id: "devin", label: "Devin" },
+  { id: "reach", label: "Reach AI" },
 ];
 
 export default function RightNav() {

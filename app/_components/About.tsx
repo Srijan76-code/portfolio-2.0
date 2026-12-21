@@ -46,11 +46,17 @@ export default function About() {
               style={{ fontFamily: "var(--font-figtree)" }}
             >
               <p>
-                I enjoy building things from scratch and understanding what
-                happens underneath them. I started with products and software,
-                which eventually led me deeper into AI, developer environments,
-                autonomous agents, computer networks, and modern computer
-                architecture.
+                I&apos;m a software engineer working on AI training and
+                evaluation. I build Docker-based RL environments and
+                software-engineering tasks that test advanced coding agents,
+                benchmark how they perform, and review expert coding work
+                across 15+ technology stacks.
+              </p>
+              <p>
+                I like finding where agents break: adversarial debugging,
+                hidden dependencies, and reproducible test environments. I work
+                mostly in Python, TypeScript and Go, and build agentic
+                workflows of my own.
               </p>
               <p>
                 Outside of code, I like reading novels, playing badminton, and
@@ -71,7 +77,7 @@ export default function About() {
                   className="text-[13px] text-[#ededed] font-light"
                   style={{ fontFamily: "var(--font-figtree)" }}
                 >
-                  AI Engineering  &middot;  Distributed Systems
+                  AI Training &amp; Evaluation &middot; RL Environments &middot; Coding Agents
                 </span>
               </div>
               <div className="flex flex-col gap-1.5">
@@ -85,7 +91,7 @@ export default function About() {
                   className="text-[13px] text-[#ededed] font-light leading-relaxed"
                   style={{ fontFamily: "var(--font-figtree)" }}
                 >
-                  Computer Networks &middot; Modern Computer Architecture
+                  RL Environment Hubs &middot; Hierarchical Environments for Agents
                 </span>
               </div>
             </div>
@@ -115,7 +121,7 @@ export default function About() {
                   className="text-[10px] font-medium text-white/90 uppercase tracking-widest"
                   style={{ fontFamily: "var(--font-geist-mono, monospace)" }}
                 >
-                  Products → AI → Infrastructure
+                  Products → AI → RL Environments
                 </span>
               </div>
             </div>

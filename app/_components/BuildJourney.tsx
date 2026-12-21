@@ -61,26 +61,6 @@ const PROJECTS = [
     ],
   },
   {
-    id: "reach",
-    title: "Reach AI",
-    description:
-      "End-to-End Influencer Marketing Automation via an intelligent LangGraph pipeline.",
-    year: "2025",
-    github: "https://github.com/Srijan76-code/ReachAi-InfluencerMarketing",
-    image: "/projects/reach.png",
-    size: "large",
-    tech: ["Python", "LangGraph", "Next.js", "Gemini 2.5 Flash"],
-    bullets: [
-      "Built a pipeline with campaign understanding, search, filtering, enrichment, and semantic processing",
-      "Optimized inference cost from ~$5 to $0.04/run",
-      "Reduced execution latency by 60%+",
-    ],
-    stats: [
-      { label: "Cost/Run", value: "$5 → $0.04" },
-      { label: "Latency", value: "-60%" },
-    ],
-  },
-  {
     id: "orbyt",
     title: "Orbyt",
     description:
@@ -113,18 +93,21 @@ const PROJECTS = [
     ],
   },
   {
-    id: "devin",
-    title: "DEVIN",
+    id: "reach",
+    title: "REACH AI",
     description:
-      "Building the infrastructure layer where humans and autonomous AI coding agents collaborate to build software in a unified cloud environment.",
+      "Agentic influencer marketing platform: parallel creator search, automated Gmail outreach, and an MCP server any agent can plug into.",
     year: "NOW",
-    image: "/projects/devin.png",
+    link: "https://reach-ai-influencer-marketing.vercel.app/",
+    github: "https://github.com/Srijan76-code/ReachAi-InfluencerMarketing",
+    image: "/projects/reach.png",
     size: "hero",
-    tech: ["Next.js", "Docker", "Node.js", "Cloud Infrastructure"],
+    tech: ["Python", "LangGraph", "Inngest", "Next.js", "MCP"],
     bullets: [
-      "Orchestrating isolated cloud development environments for agent execution.",
-      "Designing access control, secrets management, and persistent runtime context.",
-      "Moving agents from isolated laptop scripts into production-ready infrastructure.",
+      "Parallelized influencer search across YouTube, X, Instagram and LinkedIn in LangGraph, cutting it from 4+ min to 10–30s.",
+      "Automated Gmail outreach with Inngest workflows: pitches, follow-ups and replies to 40 creators/day at $0 data cost.",
+      "Benchmarked 9 LLMs to build a self-checking reply agent: $0.0003/reply, 15× cheaper, 0 wrong emails in 60+ tests.",
+      "Built an MCP server (16 tools) any agent adds in 1 command; Claude, ChatGPT or Cursor write pitches at $0 AI cost.",
     ],
   },
 ];
@@ -298,7 +281,7 @@ export default function BuildJourney() {
         {/* Navigation / Back to Home */}
         <div className="mb-16">
           <Link
-            href="/#devin"
+            href="/#reach"
             className="inline-flex items-center gap-2 text-sm text-[#737373] hover:text-[#ededed] transition-colors"
           >
             <svg

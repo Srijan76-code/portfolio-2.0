@@ -6,49 +6,79 @@ import Image from "next/image";
 
 const EXPERIENCES = [
   {
-    company: "Shipd by Datacurve (YC W24)",
-    url: "https://shipd.ai/",
-    role: "AI Software Engineering Contributor",
+    company: "Mercor (Benchmark-backed)",
+    url: "https://mercor.com/",
+    role: "AI Data Quality Reviewer",
     type: "Contract",
-    date: "July 2026 - Present",
-    location: "SF Bay Area - Remote",
+    date: "November 2026 - Present",
+    location: "San Francisco, California, US · Remote",
     bullets: [
-      "Worked with large open-source projects to create realistic software engineering challenges for AI coding agents (500+ GitHub stars).",
-      "Designed coding challenges with automated tests, and reference solutions.",
-      "Evaluated frontier AI coding agents on real-world debugging, feature implementation, and code reasoning tasks.",
+      "Evaluated 80+ expert coding tasks across 15+ stacks (Go, Swift, Kotlin, Laravel, AWS IAM, Postgres...) on an 18-point rubric.",
+      "Verified results in 70% of reviews through tests, benchmarking, and AutoQC audits, catching hidden shortcuts and false claims.",
+      "Coached writers with 172+ timestamped, actionable fixes, turning pre-planned or shallow work (68% of send-backs) into genuinely complex workflows.",
     ],
-    logoText: "S",
-    logoImage: "/experience/shipd.png", // Add your image path here (e.g., "/logos/shipd.png")
+    logoText: "M",
+    logoImage: "",
   },
   {
-    company: "AfterQuery Experts",
-    url: "https://experts.afterquery.com/",
-    role: "Software Engineering Expert",
+    company: "Mercor (Benchmark-backed)",
+    url: "https://mercor.com/",
+    role: "AI Trainer",
     type: "Contract",
-    date: "May 2026 - Present",
-    location: "San Francisco, CA - Remote",
+    date: "October 2026 - Present",
+    location: "San Francisco, California, US · Remote",
     bullets: [
-      "Designed real-world software engineering tasks for evaluating frontier AI models.",
-      "Created automated test suites and benchmarks to validate AI-generated code.",
-      "Evaluated model outputs for correctness, reasoning, and software engineering quality.",
+      "Engineered 10+ multi-step professional workflows in RL environments for training advanced automation based AI agents.",
+      "Created contextual demonstrations, teaching models application interactions, error recovery and complete professional workflows.",
+      "Validated end-to-end execution, interaction sequences, and deliverables against strict agent evaluation guidelines.",
+    ],
+    logoText: "M",
+    logoImage: "",
+  },
+  {
+    company: "Shipd by Datacurve (YC W24)",
+    url: "https://shipd.ai/",
+    role: "Applied AI Engineer",
+    type: "Contract",
+    date: "July 2026 - September 2026",
+    location: "San Francisco, Bay Area, US · Remote",
+    bullets: [
+      "Authored 17+ progressively difficult software-engineering tasks in Docker-based RL environments.",
+      "Benchmarked six advanced coding agents per task, calibrating difficulty so at least one—but no more than half—succeeded.",
+      "Built reproducible evaluation scenarios and validation suites for debugging, feature development, and code modifications.",
+    ],
+    logoText: "S",
+    logoImage: "/experience/shipd.png",
+  },
+  {
+    company: "AfterQuery Experts (YC W25)",
+    url: "https://experts.afterquery.com/",
+    role: "AI Engineer - Agentic Evaluation",
+    type: "Contract",
+    date: "May 2026 - October 2026",
+    location: "San Francisco, California, US · Remote",
+    bullets: [
+      "Injected subtle, interconnected bugs into existing 12+ codebases to expose weaknesses in advanced AI coding agents.",
+      "Crafted adversarial debugging scenarios in Python and TypeScript involving edge cases and hidden dependencies.",
+      "Validated injected defects through reproducible tests and functional correctness criteria.",
     ],
     logoText: "A",
-    logoImage: "/experience/afterq.png", // Add your image path here
+    logoImage: "/experience/afterq.png",
   },
   {
     company: "Get Interview Confidence",
     url: "https://in.linkedin.com/company/get-inteview-confidence",
-    role: "Fullstack Developer",
+    role: "FullStack Developer",
     type: "Internship",
-    date: "Apr 2025 - May 2025",
-    location: "Remote Work",
+    date: "March 2025 - June 2025",
+    location: "Remote",
     bullets: [
-      "Led frontend development using Next.js, improving UI scalability and performance.",
-      "Mentored peers via code reviews and debugging sessions.",
-      "Delivered production-ready platform within 2-month deadline.",
+      "Delivered 6+ full-stack features (linkedin based product) using Next.js, improving platform functionality and user experience.",
+      "Shipped a production-ready LinkedIn-based platform within 3 months, delivering all planned core features.",
+      "Mentored 5+ developers through code reviews and debugging, improving implementation quality and development practices.",
     ],
     logoText: "G",
-    logoImage: "/experience/gic.jpeg", // Add your image path here
+    logoImage: "/experience/gic.jpeg",
   },
 ];
 
@@ -85,7 +115,7 @@ export default function Experience() {
             className="text-[10px] font-semibold tracking-[0.2em] text-[#ededed] uppercase"
             style={{ fontFamily: "var(--font-geist-mono, monospace)" }}
           >
-            Recent Work
+            Experience
           </span>
         </motion.div>
 

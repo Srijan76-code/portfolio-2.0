@@ -3,39 +3,41 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
 
 const NOW_PROJECT = {
-  id: "devin",
-  title: "DEVIN",
-  subtitle: "AI Engineering Workspace for Teams",
+  id: "reach",
+  title: "REACH AI",
+  subtitle: "Agentic Influencer Marketing Platform",
   description:
-    "A collaborative cloud workspace where teams work alongside  AI  agents to build, test, and ship software.",
-  image: "/projects/devin.png",
+    "An agentic influencer marketing platform that finds creators across YouTube, X, Instagram and LinkedIn, runs Gmail outreach end to end, and plugs into any AI agent through MCP.",
+  image: "/projects/reach.png",
+  demo: "https://reach-ai-influencer-marketing.vercel.app/",
+  github: "https://github.com/Srijan76-code/ReachAi-InfluencerMarketing",
   bullets: [
-    <>Built for production teams with <span className="text-[#ededed] font-medium">observability</span>, <span className="text-[#ededed] font-medium">evaluation</span>, <span className="text-[#ededed] font-medium">audit logs</span>, <span className="text-[#ededed] font-medium">cost controls</span>, and <span className="text-[#ededed] font-medium">organization-wide security</span>.</>,
-    "Teams assign software tasks to developers and AI agents, with shared context across the same codebase.",
-    "Agents work in isolated cloud environments with controlled access to code, tools, secrets, and runtime state.",
+    "Parallelized influencer search across YouTube, X, Instagram and LinkedIn in LangGraph, cutting it from 4+ min to 10–30s.",
+    "Automated Gmail outreach with Inngest workflows: pitches, follow-ups and replies to 40 creators/day at $0 data cost.",
+    "Benchmarked 9 LLMs to build a self-checking reply agent: $0.0003/reply, 15× cheaper, 0 wrong emails in 60+ tests.",
+    "Built an MCP server (16 tools) any agent adds in 1 command; Claude, ChatGPT or Cursor write pitches at $0 AI cost.",
   ],
 };
 
 export default function Projects() {
-  const [activeId, setActiveId] = useState<string>("devin");
+  const [activeId, setActiveId] = useState<string>("reach");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
     <section
-      id="devin"
+      id="reach"
       className="relative min-h-screen bg-[#050505]  px-6 md:px-20 selection:bg-blue-500/30 overflow-hidden"
       style={{ fontFamily: "var(--font-figtree)" }}
     >
       <div className="max-w-[1000px] mx-auto relative z-10">
         {/* The Timeline Container */}
         <div className="relative">
-          {/* NOW: DEVIN (Hero Project - Awwwards Style Editorial) */}
+          {/* NOW: REACH AI (Hero Project - Awwwards Style Editorial) */}
           <motion.div
-            id="devin-section"
+            id="reach-section"
             className=" py-30 mb-24 border-y border-white/[0.05] relative scroll-mt-24 transition-all duration-700 ease-out origin-left"
             style={{
               opacity: (
@@ -106,12 +108,13 @@ export default function Projects() {
 
                   {/* Action Links */}
                   <div className="flex flex-wrap items-center gap-6 md:gap-8">
-                    <Link
-                     target="_blank"
-                      href="/projects/devin"
+                    <a
+                      href={NOW_PROJECT.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group inline-flex items-center gap-3 px-6 py-3 bg-white/90 text-black text-[11px] font-semibold tracking-widest uppercase hover:bg-white transition-colors rounded-sm"
                     >
-                      View Engineering Log
+                      Live Demo
                       <svg
                         className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                         viewBox="0 0 24 24"
@@ -124,10 +127,10 @@ export default function Projects() {
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
                       </svg>
-                    </Link>
+                    </a>
 
                     <a
-                      href="https://github.com/Srijan76-code"
+                      href={NOW_PROJECT.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 text-[13px] font-medium tracking-wide text-white hover:text-[#a3a3a3] transition-colors "
@@ -146,25 +149,6 @@ export default function Projects() {
                       </svg>
                       View Code
                     </a>
-
-                    <span
-                      className="flex items-center gap-2 text-[13px] font-medium tracking-wide text-[#444] cursor-not-allowed "
-                      title="Live demo coming soon"
-                    >
-                      <svg
-                        className="w-4 h-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M7 17L17 7" />
-                        <path d="M7 7h10v10" />
-                      </svg>
-                      Demo (Soon)
-                    </span>
                   </div>
                 </motion.div>
 
@@ -184,7 +168,7 @@ export default function Projects() {
                     className="text-[10px] font-medium text-[#555] tracking-widest uppercase block mb-6"
                     style={{ fontFamily: "var(--font-geist-mono, monospace)" }}
                   >
-                    Infrastructure Scope
+                    What I Built
                   </span>
                   <ul className="flex flex-col gap-5">
                     {NOW_PROJECT.bullets.map((b, i) => (

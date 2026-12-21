@@ -6,49 +6,93 @@ import Image from "next/image";
 
 const EXPERIENCES = [
   {
-    company: "Shipd by Datacurve (YC W24)",
-    url: "https://shipd.ai/",
-    role: "AI Software Engineering Contributor",
+    company: "Mercor (Benchmark-backed)",
+    url: "https://mercor.com/",
     type: "Contract",
-    date: "July 2026 - Present",
-    location: "SF Bay Area - Remote",
-    bullets: [
-      "Worked with large open-source projects to create realistic software engineering challenges for AI coding agents (500+ GitHub stars).",
-      "Designed coding challenges with automated tests, and reference solutions.",
-      "Evaluated frontier AI coding agents on real-world debugging, feature implementation, and code reasoning tasks.",
+    date: "October 2026 - Present",
+    location: "San Francisco, California, US · Remote",
+    roles: [
+      {
+        role: "AI Data Quality Reviewer",
+        date: "November 2026 - Present",
+        bullets: [
+          "Evaluated 80+ expert coding tasks across 15+ stacks (Go, Swift, Kotlin, Laravel, AWS IAM, Postgres...) on an 18-point rubric.",
+          "Verified results in 70% of reviews through tests, benchmarking, and AutoQC audits, catching hidden shortcuts and false claims.",
+          "Coached writers with 172+ timestamped, actionable fixes, turning pre-planned or shallow work (68% of send-backs) into genuinely complex workflows.",
+        ],
+      },
+      {
+        role: "AI Trainer",
+        date: "October 2026 - Present",
+        bullets: [
+          "Engineered 10+ multi-step professional workflows in RL environments for training advanced automation based AI agents.",
+          "Created contextual demonstrations, teaching models application interactions, error recovery and complete professional workflows.",
+          "Validated end-to-end execution, interaction sequences, and deliverables against strict agent evaluation guidelines.",
+        ],
+      },
     ],
-    logoText: "S",
-    logoImage: "/experience/shipd.png", // Add your image path here (e.g., "/logos/shipd.png")
+    logoText: "M",
+    logoImage: "/experience/mercor.svg",
   },
   {
-    company: "AfterQuery Experts",
-    url: "https://experts.afterquery.com/",
-    role: "Software Engineering Expert",
+    company: "Shipd by Datacurve (YC W24)",
+    url: "https://shipd.ai/",
     type: "Contract",
-    date: "May 2026 - Present",
-    location: "San Francisco, CA - Remote",
-    bullets: [
-      "Designed real-world software engineering tasks for evaluating frontier AI models.",
-      "Created automated test suites and benchmarks to validate AI-generated code.",
-      "Evaluated model outputs for correctness, reasoning, and software engineering quality.",
+    date: "July 2026 - September 2026",
+    location: "San Francisco, Bay Area, US · Remote",
+    roles: [
+      {
+        role: "Applied AI Engineer",
+        date: "July 2026 - September 2026",
+        bullets: [
+          "Authored 17+ progressively difficult software-engineering tasks in Docker-based RL environments.",
+          "Benchmarked six advanced coding agents per task, calibrating difficulty so at least one—but no more than half—succeeded.",
+          "Built reproducible evaluation scenarios and validation suites for debugging, feature development, and code modifications.",
+        ],
+      },
+    ],
+    logoText: "S",
+    logoImage: "/experience/shipd.png",
+  },
+  {
+    company: "AfterQuery Experts (YC W25)",
+    url: "https://experts.afterquery.com/",
+    type: "Contract",
+    date: "May 2026 - October 2026",
+    location: "San Francisco, California, US · Remote",
+    roles: [
+      {
+        role: "AI Engineer - Agentic Evaluation",
+        date: "May 2026 - October 2026",
+        bullets: [
+          "Injected subtle, interconnected bugs into existing 12+ codebases to expose weaknesses in advanced AI coding agents.",
+          "Crafted adversarial debugging scenarios in Python and TypeScript involving edge cases and hidden dependencies.",
+          "Validated injected defects through reproducible tests and functional correctness criteria.",
+        ],
+      },
     ],
     logoText: "A",
-    logoImage: "/experience/afterq.png", // Add your image path here
+    logoImage: "/experience/afterq.png",
   },
   {
     company: "Get Interview Confidence",
     url: "https://in.linkedin.com/company/get-inteview-confidence",
-    role: "Fullstack Developer",
     type: "Internship",
-    date: "Apr 2025 - May 2025",
-    location: "Remote Work",
-    bullets: [
-      "Led frontend development using Next.js, improving UI scalability and performance.",
-      "Mentored peers via code reviews and debugging sessions.",
-      "Delivered production-ready platform within 2-month deadline.",
+    date: "March 2025 - June 2025",
+    location: "Remote",
+    roles: [
+      {
+        role: "FullStack Developer",
+        date: "March 2025 - June 2025",
+        bullets: [
+          "Delivered 6+ full-stack features (linkedin based product) using Next.js, improving platform functionality and user experience.",
+          "Shipped a production-ready LinkedIn-based platform within 3 months, delivering all planned core features.",
+          "Mentored 5+ developers through code reviews and debugging, improving implementation quality and development practices.",
+        ],
+      },
     ],
     logoText: "G",
-    logoImage: "/experience/gic.jpeg", // Add your image path here
+    logoImage: "/experience/gic.jpeg",
   },
 ];
 
@@ -85,7 +129,7 @@ export default function Experience() {
             className="text-[10px] font-semibold tracking-[0.2em] text-[#ededed] uppercase"
             style={{ fontFamily: "var(--font-geist-mono, monospace)" }}
           >
-            Recent Work
+            Experience
           </span>
         </motion.div>
 
@@ -117,7 +161,11 @@ export default function Experience() {
                     alt={`${exp.company} logo`}
                     fill
                     sizes="40px"
-                    className="object-cover"
+                    className={
+                      exp.logoImage.endsWith(".svg")
+                        ? "object-contain p-1 bg-[#e6e6e6]"
+                        : "object-cover"
+                    }
                   />
                 ) : (
                   exp.logoText
@@ -153,33 +201,74 @@ export default function Experience() {
                   </div>
                 </div>
 
-                {/* Second Row: Role & Location */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full mt-1 mb-5">
-                  <div className="text-[#a3a3a3] text-xs font-light">
-                    {exp.role}
-                  </div>
-                  <div className="text-[#737373] text-[11px] font-light mt-1 sm:mt-0">
-                    {exp.location}
-                  </div>
-                </div>
+                {exp.roles.length === 1 ? (
+                  <>
+                    {/* Second Row: Role & Location */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full mt-1 mb-5">
+                      <div className="text-[#a3a3a3] text-xs font-light">
+                        {exp.roles[0].role}
+                      </div>
+                      <div className="text-[#737373] text-[11px] font-light mt-1 sm:mt-0">
+                        {exp.location}
+                      </div>
+                    </div>
+                    <Bullets bullets={exp.roles[0].bullets} />
+                  </>
+                ) : (
+                  <>
+                    {/* Second Row: Role count & Location */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full mt-1 mb-6">
+                      <div className="text-[#a3a3a3] text-xs font-light">
+                        {exp.roles.length} roles
+                      </div>
+                      <div className="text-[#737373] text-[11px] font-light mt-1 sm:mt-0">
+                        {exp.location}
+                      </div>
+                    </div>
 
-                {/* Bullets */}
-                <ul className="space-y-2.5">
-                  {exp.bullets.map((b, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-2.5 text-[13px] font-light text-[#a3a3a3] leading-relaxed"
-                    >
-                      <div className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#333]" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+                    {/* Roles, LinkedIn-style */}
+                    <div className="relative flex flex-col gap-8 pl-5 border-l border-white/10">
+                      {exp.roles.map((r) => (
+                        <div key={r.role} className="relative">
+                          <div className="absolute -left-[24.5px] top-[5px] h-2 w-2 rounded-full bg-[#555] ring-4 ring-[#050505]" />
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full mb-4">
+                            <div className="text-[#ededed] text-[13px] font-medium">
+                              {r.role}
+                            </div>
+                            <div
+                              className="text-[#737373] text-xs font-light tracking-tight mt-1 sm:mt-0 whitespace-nowrap"
+                              style={{ fontFamily: "var(--font-geist-mono, monospace)" }}
+                            >
+                              {r.date}
+                            </div>
+                          </div>
+                          <Bullets bullets={r.bullets} />
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function Bullets({ bullets }: { bullets: string[] }) {
+  return (
+    <ul className="space-y-2.5">
+      {bullets.map((b, i) => (
+        <li
+          key={i}
+          className="flex items-start gap-2.5 text-[13px] font-light text-[#a3a3a3] leading-relaxed"
+        >
+          <div className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#333]" />
+          <span>{b}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

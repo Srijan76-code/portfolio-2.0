@@ -19,12 +19,6 @@ import NoiseBackground from "./NoiseBackground";
 import ViewCounter from "./ViewCounter";
 import ScrollIndicator from "./ScrollIndicator";
 import Image from "next/image";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 const ROLES = [
   { text: "Builder", icon: Boxes },
@@ -124,28 +118,16 @@ const Hero = () => {
             <div className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-pulse shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
             <ViewCounter />
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              className="relative group text-[10px] md:text-[11px] font-medium tracking-[0.2em] uppercase text-[#a3a3a3] hover:text-[#ededed] transition-colors pb-1 flex items-center gap-1.5 outline-none cursor-pointer"
-              style={{ fontFamily: "var(--font-figtree)" }}
-            >
-              <Download className="w-4 h-4 md:w-3.5 md:h-3.5" />
-              <span className="hidden md:inline">Resume</span>
-              <span className="absolute left-0 bottom-0 w-full h-[1px] bg-[#ededed] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="bg-[#0a0a0a] border-white/10 text-[#a3a3a3] min-w-[140px] rounded-xl shadow-2xl p-1 z-[100]" style={{ fontFamily: "var(--font-figtree)" }}>
-              <DropdownMenuItem className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg group p-0">
-                <a href="/Resume/fullstack.pdf" download="Srijan_Patel_Fullstack_Resume.pdf" className="w-full flex items-center text-[11px] tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
-                  Fullstack
-                </a>
-              </DropdownMenuItem>
-              <DropdownMenuItem className="focus:bg-white/10 cursor-pointer transition-colors rounded-lg mt-1 group p-0">
-                <a href="/Resume/genai.pdf" download="Srijan_Patel_GenAI_Resume.pdf" className="w-full flex items-center text-[11px] tracking-wider font-medium px-2 py-1.5 text-[#a3a3a3] group-focus:!text-white group-hover:!text-white transition-colors">
-                  GenAI
-                </a>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <a
+            href="/Resume/Srijan_Patel_Resume.pdf"
+            download="Srijan_Patel_Resume.pdf"
+            className="relative group text-[10px] md:text-[11px] font-medium tracking-[0.2em] uppercase text-[#a3a3a3] hover:text-[#ededed] transition-colors pb-1 flex items-center gap-1.5 outline-none cursor-pointer"
+            style={{ fontFamily: "var(--font-figtree)" }}
+          >
+            <Download className="w-4 h-4 md:w-3.5 md:h-3.5" />
+            <span className="hidden md:inline">Resume</span>
+            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-[#ededed] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-out" />
+          </a>
         </div>
 
         {/* Right Side: Socials */}
@@ -279,14 +261,13 @@ const Hero = () => {
         <p className="mt-8 md:mt-12 text-[13px] md:text-sm text-[#a3a3a3] font-light tracking-wide">
           Currently building{" "}
           <a
-            href="#devin-section"
+            href="#reach-section"
             className="text-zinc-200 relative inline-block group cursor-pointer transition-colors hover:text-white"
           >
-            Devin
+            Reach AI
             <span className="absolute -bottom-1 left-0 w-full h-[1px] bg-zinc-600 group-hover:bg-zinc-400 transition-colors"></span>
           </a>{" "}
-          - cloud infrastructure for teams and AI agents to build software
-          together.
+          - an agentic influencer marketing platform.
         </p>
 
         {/* Action Buttons */}

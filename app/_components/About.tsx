@@ -5,13 +5,6 @@ import { motion } from "framer-motion";
 export default function About() {
   return (
     <section className="relative bg-[#050505] py-32 px-6 md:px-20 selection:bg-blue-500/30 overflow-hidden border-t border-white/[0.05] ">
-      {/* Background oversized text for aesthetic */}
-      <div className="absolute top-[20%] left-0 w-full overflow-hidden pointer-events-none opacity-[0.02] flex justify-center">
-        <h2 className="text-[15rem] md:text-[25rem] font-bold whitespace-nowrap leading-none tracking-tighter mix-blend-overlay pointer-events-none select-none">
-          SRIJAN
-        </h2>
-      </div>
-
       <div className="max-w-[1200px] mx-auto w-full relative z-10 flex flex-col gap-24">
         {/* TOP: Intro & Image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
@@ -46,11 +39,17 @@ export default function About() {
               style={{ fontFamily: "var(--font-figtree)" }}
             >
               <p>
-                I enjoy building things from scratch and understanding what
-                happens underneath them. I started with products and software,
-                which eventually led me deeper into AI, developer environments,
-                autonomous agents, computer networks, and modern computer
-                architecture.
+                I&apos;m a software engineer working on AI training and
+                evaluation. I build Docker-based RL environments and
+                software-engineering tasks that test advanced coding agents,
+                benchmark how they perform, and review expert coding work
+                across 15+ technology stacks.
+              </p>
+              <p>
+                I like finding where agents break: adversarial debugging,
+                hidden dependencies, and reproducible test environments. I work
+                mostly in Python, TypeScript and Go, and build agentic
+                workflows of my own.
               </p>
               <p>
                 Outside of code, I like reading novels, playing badminton, and
@@ -71,7 +70,7 @@ export default function About() {
                   className="text-[13px] text-[#ededed] font-light"
                   style={{ fontFamily: "var(--font-figtree)" }}
                 >
-                  AI Engineering  &middot;  Distributed Systems
+                  AI Training &amp; Evaluation &middot; RL Environments &middot; Coding Agents
                 </span>
               </div>
               <div className="flex flex-col gap-1.5">
@@ -85,7 +84,7 @@ export default function About() {
                   className="text-[13px] text-[#ededed] font-light leading-relaxed"
                   style={{ fontFamily: "var(--font-figtree)" }}
                 >
-                  Computer Networks &middot; Modern Computer Architecture
+                  RL Environment Hubs &middot; Hierarchical Environments for Agents
                 </span>
               </div>
             </div>
@@ -115,7 +114,7 @@ export default function About() {
                   className="text-[10px] font-medium text-white/90 uppercase tracking-widest"
                   style={{ fontFamily: "var(--font-geist-mono, monospace)" }}
                 >
-                  Products → AI → Infrastructure
+                  Products → AI → RL Environments
                 </span>
               </div>
             </div>

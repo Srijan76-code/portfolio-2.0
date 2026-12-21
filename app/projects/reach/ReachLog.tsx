@@ -32,6 +32,7 @@ const VERSIONS = [
     tag: "V1",
     date: "Feb – Apr 2026",
     name: "The pipeline",
+    summary: "A YouTube-only AI pipeline that read a campaign brief and ranked creators with a written reason.",
     points: ["Brief → dozens of search queries", "Fair price · CPM · trust score", "Dead + fake channels filtered"],
     stack: ["LangGraph", "FastAPI", "Gemini 2.5", "YouTube"],
     metric: "$5 · 4+ min / run",
@@ -41,6 +42,7 @@ const VERSIONS = [
     tag: "V2",
     date: "Sep – Oct 2026",
     name: "Durable + cheap",
+    summary: "Same idea, rebuilt so runs survive failures, stream progress live and cost almost nothing.",
     points: ["LangSmith traces → batched, cached calls", "Resumable runs (Postgres checkpoints)", "Live progress in the UI"],
     stack: ["Inngest", "LangSmith", "Realtime", "Postgres"],
     metric: "$0.04 · 1–2 min / run",
@@ -50,6 +52,7 @@ const VERSIONS = [
     tag: "V3",
     date: "Nov 2026 – now",
     name: "The whole campaign",
+    summary: "Grew from a search tool into the full job: find, email, negotiate and track, on 4 platforms.",
     points: ["4 platforms as parallel branches", "Gmail outreach + reply agent", "Track signups · MCP for agents"],
     stack: ["Jev", "pgvector", "Gmail API", "MCP"],
     metric: "10–30s / search",
@@ -60,6 +63,7 @@ const VERSIONS = [
 const CHARTS = [
   {
     title: "Search time per run",
+    takeaway: "About 10× faster after the V3 rebuild searched all platforms in parallel.",
     bars: [
       { label: "V1", value: 240, text: "4+ min" },
       { label: "V2", value: 90, text: "1–2 min" },
@@ -68,6 +72,7 @@ const CHARTS = [
   },
   {
     title: "AI cost per run",
+    takeaway: "99% cheaper once V2 batched calls and cached repeated work.",
     bars: [
       { label: "V1", value: 5, text: "$5.00" },
       { label: "V2", value: 0.04, text: "$0.04" },
@@ -75,6 +80,7 @@ const CHARTS = [
   },
   {
     title: "Backend cold start",
+    takeaway: "First page load 12× faster by loading heavy libraries only when needed.",
     bars: [
       { label: "Before", value: 7.7, text: "7.7s" },
       { label: "After", value: 0.6, text: "0.6s" },
@@ -141,6 +147,9 @@ export default function ReachLog() {
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-28 flex flex-col items-start gap-6">
           <h1 className="text-6xl sm:text-8xl font-medium tracking-tight">REACH AI</h1>
           <h2 className="text-xl sm:text-2xl text-[#a3a3a3] font-light">Agentic Influencer Marketing Platform</h2>
+          <p className="text-[15px] sm:text-base text-[#737373] font-light leading-relaxed max-w-2xl">
+            Finds the influencers a founder&apos;s buyers actually follow, prices each one fairly, emails them from the founder&apos;s Gmail, negotiates within budget, and tracks the signups each post brings.
+          </p>
           <div className="flex flex-wrap gap-2 mt-2">
             {["Find", "Price", "Reach out", "Negotiate", "Track"].map((k, i) => (
               <span key={k} className="flex items-center gap-2 text-[12px] text-[#a3a3a3]">
@@ -152,11 +161,17 @@ export default function ReachLog() {
           <Actions />
 
           <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-px mt-10 bg-white/[0.05] rounded-2xl overflow-hidden border border-white/[0.05]">
-            {HEADLINE_STATS.map((s) => (
-              <div key={s.label} className="bg-[#0a0a0a] p-6">
+            {HEADLINE_STATS.map((s, i) => (
+              <motion.div
+                key={s.label}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
+                className="bg-[#0a0a0a] p-6"
+              >
                 <div className="text-3xl font-medium tracking-tight">{s.value}</div>
                 <div className="mt-2 text-[10px] font-mono text-[#555] uppercase tracking-wider">{s.label}</div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.section>
@@ -164,6 +179,7 @@ export default function ReachLog() {
         {/* 02 — PRODUCT */}
         <section className="mb-36">
           <SectionLabel number="02" title="The product" />
+          <Lead>Reach AI helps founders without a marketing team find influencers who actually bring signups, pay them a fair price, and see what each post earned. Click the screenshot to open it.</Lead>
           <a
             href={SITE}
             target="_blank"
@@ -185,6 +201,7 @@ export default function ReachLog() {
         {/* 03 — WHY */}
         <section className="mb-36">
           <SectionLabel number="03" title="Why it exists" />
+          <Lead>It started with my own problem while growing Haven, then grew once founder research showed a bigger one: most influencer posts get views but bring nobody who pays.</Lead>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             <StoryStep step="Spark" big="17k+ views" small="Haven's first campaign, in one week" />
             <StoryStep step="Pain" big="Hours" small="of manual scrolling to find creators" />
@@ -200,6 +217,7 @@ export default function ReachLog() {
         {/* 04 — EVOLUTION */}
         <section className="mb-36">
           <SectionLabel number="04" title="Rebuilt twice" />
+          <Lead>The product was rebuilt twice. Each version fixed what made the last one hard to use, shown at the bottom of each card.</Lead>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {VERSIONS.map((v, i) => (
               <motion.div
@@ -215,7 +233,8 @@ export default function ReachLog() {
                   <span className="text-[10px] font-mono text-[#555] uppercase tracking-wider">{v.date}</span>
                 </div>
                 <h3 className="text-lg font-medium mb-1">{v.name}</h3>
-                <div className="text-[13px] font-mono text-[#a3a3a3] mb-5">{v.metric}</div>
+                <div className="text-[13px] font-mono text-[#a3a3a3] mb-4">{v.metric}</div>
+                <p className="text-[13px] text-[#d4d4d4] font-light leading-relaxed mb-5">{v.summary}</p>
                 <ul className="flex flex-col gap-2 mb-5">
                   {v.points.map((p) => (
                     <li key={p} className="flex gap-2 text-[13px] text-[#a3a3a3] font-light leading-snug">
@@ -245,14 +264,18 @@ export default function ReachLog() {
         {/* 05 — NUMBERS */}
         <section className="mb-36">
           <SectionLabel number="05" title="Measured, not guessed" />
+          <Lead>Every speed and cost claim was measured before and after the change. Shorter bars are better.</Lead>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
             {CHARTS.map((c) => (
-              <BarChart key={c.title} title={c.title} bars={c.bars} />
+              <BarChart key={c.title} title={c.title} bars={c.bars} takeaway={c.takeaway} />
             ))}
           </div>
           <div className="text-[10px] font-mono text-[#555] uppercase tracking-widest mb-4">
-            Blind test before switching engines · 1–5 rating
+            Blind test before switching engines
           </div>
+          <p className="text-[13px] text-[#a3a3a3] font-light leading-relaxed mb-5 max-w-2xl">
+            Before replacing the V2 search engine, both engines ran on the same 3 real briefs. A separate AI rated every creator they found from 1 to 5 without knowing which engine found it. Higher is better; the bold number is the winner.
+          </p>
           <Table head={["Brief", "New engine", "Old engine"]}>
             {BLIND_TEST.map((b) => (
               <Row
@@ -262,11 +285,15 @@ export default function ReachLog() {
               />
             ))}
           </Table>
+          <p className="mt-5 text-[13px] text-[#d4d4d4] font-light leading-relaxed max-w-2xl">
+            Result: similar quality, but the new engine never broke the brief&apos;s size or country rules. Its weak spot, too few results for niche B2B, was fixed before the switch.
+          </p>
         </section>
 
         {/* 06 — HOW IT WORKS */}
         <section className="mb-36">
           <SectionLabel number="06" title="How it works" />
+          <Lead>Two flows do most of the work: finding creators and contacting them. Tap the corner icon on a diagram to open it full screen.</Lead>
           <FlowLabel>Search</FlowLabel>
           <MermaidDiagram
             chart={`
@@ -297,6 +324,18 @@ export default function ReachLog() {
           />
           <div className="h-10" />
           <FlowLabel>Who does what</FlowLabel>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+            {[
+              ["LLM", "Writes text: search plans, emails and replies."],
+              ["Jev", "A judge model that answers yes/no questions with a probability, e.g. \u201cdoes this creator fit?\u201d It can't make things up."],
+              ["Code", "Does every number and enforces every limit, so prices and budgets are never guessed."],
+            ].map(([k, v]) => (
+              <div key={k} className="bg-[#0a0a0a] border border-white/5 rounded-xl p-4">
+                <div className="text-[11px] font-mono text-[#ededed] uppercase tracking-widest mb-1">{k}</div>
+                <div className="text-[12px] text-[#a3a3a3] font-light leading-relaxed">{v}</div>
+              </div>
+            ))}
+          </div>
           <div className="w-full border border-white/[0.05] rounded-2xl overflow-hidden bg-[#0a0a0a]">
             <div className="grid grid-cols-[2fr_1fr_1fr_1fr] text-[10px] font-mono text-[#555] uppercase tracking-widest border-b border-white/[0.05]">
               <div className="p-4">Job</div>
@@ -312,7 +351,13 @@ export default function ReachLog() {
                 <div className="p-4 text-[#ededed] font-light">{r.job}</div>
                 {[r.llm, r.jev, r.code].map((on, j) => (
                   <div key={j} className="p-4 flex justify-center items-center">
-                    <span className={`h-2 w-2 rounded-full ${on ? "bg-[#ededed]" : "bg-[#222]"}`} />
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.3, delay: 0.1 * (i + j) }}
+                      className={`h-2 w-2 rounded-full ${on ? "bg-[#ededed]" : "bg-[#222]"}`}
+                    />
                   </div>
                 ))}
               </div>
@@ -323,6 +368,7 @@ export default function ReachLog() {
         {/* 07 — DECISIONS */}
         <section className="mb-36">
           <SectionLabel number="07" title="Decisions" />
+          <Lead>The choices that shaped the product, what each one replaced (crossed out), and the reason.</Lead>
           <Table head={["Chose", "Over", "Because"]} cols="grid-cols-[1.2fr_1fr_1.6fr]">
             {DECISIONS.map((d) => (
               <Row key={d.decision} cells={[d.decision, d.instead, d.why]} cols="grid-cols-[1.2fr_1fr_1.6fr]" muted={[1]} />
@@ -333,6 +379,7 @@ export default function ReachLog() {
         {/* 08 — STACK */}
         <section className="mb-36">
           <SectionLabel number="08" title="Stack" />
+          <Lead>What each layer is built with.</Lead>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {STACK.map((s) => (
               <div key={s.layer} className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-5">
@@ -350,6 +397,7 @@ export default function ReachLog() {
         {/* 09 — NEXT */}
         <section className="mb-24">
           <SectionLabel number="09" title="Next" />
+          <Lead>What I am building next.</Lead>
           <div className="flex flex-wrap justify-center gap-2">
             {NEXT.map((n) => (
               <span key={n} className="text-[12px] text-[#a3a3a3] border border-white/10 bg-[#0a0a0a] px-3 py-1.5 rounded-full">
@@ -414,15 +462,21 @@ function IconLink({ href, label, children }: { href: string; label: string; chil
 
 function StoryStep({ step, big, small }: { step: string; big: string; small: string }) {
   return (
-    <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6"
+    >
       <div className="text-[10px] font-mono text-[#555] uppercase tracking-widest mb-4">{step}</div>
       <div className="text-2xl font-medium tracking-tight">{big}</div>
       <div className="mt-1 text-[13px] text-[#737373] font-light">{small}</div>
-    </div>
+    </motion.div>
   );
 }
 
-function BarChart({ title, bars }: { title: string; bars: { label: string; value: number; text: string }[] }) {
+function BarChart({ title, bars, takeaway }: { title: string; bars: { label: string; value: number; text: string }[]; takeaway: string }) {
   const max = Math.max(...bars.map((b) => b.value));
   return (
     <div className="bg-[#0a0a0a] border border-white/5 rounded-2xl p-6">
@@ -444,6 +498,7 @@ function BarChart({ title, bars }: { title: string; bars: { label: string; value
           </div>
         ))}
       </div>
+      <p className="mt-6 pt-4 border-t border-white/5 text-[12px] text-[#a3a3a3] font-light leading-relaxed">{takeaway}</p>
     </div>
   );
 }
@@ -467,7 +522,13 @@ function Table({ head, children, cols }: { head: string[]; children: React.React
 function Row({ cells, highlight, cols, muted }: { cells: string[]; highlight?: number; cols?: string; muted?: number[] }) {
   const grid = cols ?? (cells.length === 2 ? "grid-cols-2" : "grid-cols-[2fr_1fr_1fr]");
   return (
-    <div className={`grid ${grid}`}>
+    <motion.div
+      initial={{ opacity: 0, x: -12 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+      className={`grid ${grid}`}
+    >
       {cells.map((c, i) => (
         <div
           key={i}
@@ -478,7 +539,15 @@ function Row({ cells, highlight, cols, muted }: { cells: string[]; highlight?: n
           {c}
         </div>
       ))}
-    </div>
+    </motion.div>
+  );
+}
+
+function Lead({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="-mt-6 mb-10 text-center text-[14px] text-[#a3a3a3] font-light leading-relaxed max-w-2xl mx-auto text-balance">
+      {children}
+    </p>
   );
 }
 

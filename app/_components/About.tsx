@@ -5,13 +5,6 @@ import { motion } from "framer-motion";
 export default function About() {
   return (
     <section className="relative bg-[#050505] py-32 px-6 md:px-20 selection:bg-blue-500/30 overflow-hidden border-t border-white/[0.05] ">
-      {/* Background oversized text for aesthetic */}
-      <div className="absolute top-[20%] left-0 w-full overflow-hidden pointer-events-none opacity-[0.02] flex justify-center">
-        <h2 className="text-[15rem] md:text-[25rem] font-bold whitespace-nowrap leading-none tracking-tighter mix-blend-overlay pointer-events-none select-none">
-          SRIJAN
-        </h2>
-      </div>
-
       <div className="max-w-[1200px] mx-auto w-full relative z-10 flex flex-col gap-24">
         {/* TOP: Intro & Image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">

@@ -11,13 +11,12 @@ const NOW_PROJECT = {
   subtitle: "Agentic Influencer Marketing Platform",
   description:
     "An agentic influencer marketing platform that finds creators across YouTube, X, Instagram and LinkedIn, runs Gmail outreach end to end, and plugs into any AI agent through MCP.",
-  image: "/projects/reach.png",
+  image: "/projects/reach-hero.webp",
   demo: "https://reach-ai-influencer-marketing.vercel.app/",
   github: "https://github.com/Srijan76-code/ReachAi-InfluencerMarketing",
   bullets: [
     "Parallelized influencer search across YouTube, X, Instagram and LinkedIn in LangGraph, cutting it from 4+ min to 10–30s.",
     "Automated Gmail outreach with Inngest workflows: pitches, follow-ups and replies to 40 creators/day at $0 data cost.",
-    "Benchmarked 9 LLMs to build a self-checking reply agent: $0.0003/reply, 15× cheaper, 0 wrong emails in 60+ tests.",
     "Built an MCP server (16 tools) any agent adds in 1 command; Claude, ChatGPT or Cursor write pitches at $0 AI cost.",
   ],
 };
@@ -109,12 +108,12 @@ export default function Projects() {
                   {/* Action Links */}
                   <div className="flex flex-wrap items-center gap-6 md:gap-8">
                     <a
-                      href={NOW_PROJECT.demo}
+                      href="/projects/reach"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-3 px-6 py-3 bg-white/90 text-black text-[11px] font-semibold tracking-widest uppercase hover:bg-white transition-colors rounded-sm"
                     >
-                      Live Demo
+                      View Engineering Log
                       <svg
                         className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                         viewBox="0 0 24 24"
@@ -127,6 +126,27 @@ export default function Projects() {
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
                       </svg>
+                    </a>
+
+                    <a
+                      href={NOW_PROJECT.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-[13px] font-medium tracking-wide text-white hover:text-[#a3a3a3] transition-colors "
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M7 17L17 7" />
+                        <path d="M7 7h10v10" />
+                      </svg>
+                      Live Demo
                     </a>
 
                     <a
